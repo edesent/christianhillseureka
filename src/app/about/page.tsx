@@ -6,7 +6,7 @@ import { church, pastor } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Our story",
   description:
-    "Jerry and Raylene Burns gave their lives to ministry in 1991 and bought eighty-three acres in the Flint Hills to put it on. Christian Hills Church meets there every week.",
+    "Jerry and Raylene Burns gave their lives to ministry in 1991 and bought seventy-four acres in the Flint Hills to put it on. Christian Hills Church meets there every week.",
 };
 
 export default function About() {
