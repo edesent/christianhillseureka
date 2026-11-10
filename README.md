@@ -104,6 +104,12 @@ Preview: https://christianhillseureka.elijahdesent.com (hidden from search engin
 8. **The old recordings.** Every easywebvideo.com link is dead. If copies exist on
    a disc or a hard drive, they can go straight back onto `/sermons` by adding a
    `url` to the entry.
+9. ~~Are there newer recordings anywhere?~~ **Confirmed 10 Nov 2026: yes.** Pastor
+   Jerry says every Sunday for the last four years has been recorded and posted
+   to Facebook from Raylene Burns’ page. One link is already in `recent` in
+   `src/lib/sermons.ts` — ask him for the rest and add each as its own entry (or,
+   if there's a backlog, consider a small `facebookArchive` list alongside
+   `archive`).
 
 ## Rules that keep the site honest
 
