@@ -32,7 +32,7 @@ export default function Sermons() {
             </p>
             <p>
               For the last four years, every Sunday message has been recorded and posted to Facebook from Raylene
-              Burns&rsquo; page — that one picks up above, in &ldquo;the message this week.&rdquo;
+              Burns’ page — that one picks up above, in “the message this week.”
             </p>
           </div>
           <SunriseMark className="mt-10 h-10 w-24 text-gold" />
