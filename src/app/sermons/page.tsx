@@ -25,10 +25,14 @@ export default function Sermons() {
               them. One entry just says: <em>tech problems only have part of ser.. Sorry</em>.
             </p>
             <p>
-              The site that held the recordings closed down years ago and took the audio with it, so what is left is
+              The site that held those recordings closed down years ago and took the audio with it, so what is left is
               the list — <span className="time">{archiveCount}</span> of them, exactly as he wrote it. One clip is
               still up on YouTube; it is linked below. If anyone has copies of the others on a disc or a hard drive, the
               church would like them back.
+            </p>
+            <p>
+              For the last four years, every Sunday message has been recorded and posted to Facebook from Raylene
+              Burns&rsquo; page — that one picks up above, in &ldquo;the message this week.&rdquo;
             </p>
           </div>
           <SunriseMark className="mt-10 h-10 w-24 text-gold" />
