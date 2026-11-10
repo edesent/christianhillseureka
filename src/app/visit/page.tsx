@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Phone from "@/components/Phone";
+import { SunriseMark } from "@/components/Logo";
 import { campus, church, services } from "@/lib/site";
 import { fmtDay, fmtTime, nextService } from "@/lib/schedule";
 
@@ -63,11 +64,23 @@ export default function Visit() {
           </div>
 
           <div>
-            <div className="aspect-[4/3] w-full overflow-hidden border border-ink/15">
+            {/* The map sits on top of a plain panel, so the box is never an empty
+                rectangle if Google is slow or blocked. */}
+            <div className="relative aspect-[4/3] w-full overflow-hidden border border-ink/15 bg-paper2">
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">
+                <SunriseMark className="h-9 w-20 text-gold" />
+                <p className="display-md text-lg">
+                  <span className="time">{church.streetNumber}</span> {church.street}, {church.city},{" "}
+                  {church.stateCode}
+                </p>
+                <a href={church.mapsUrl} className="btn btn-outline text-ink" rel="noreferrer">
+                  Open in Google Maps
+                </a>
+              </div>
               <iframe
                 title={`Map to ${church.name}`}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`}
-                className="h-full w-full"
+                className="absolute inset-0 h-full w-full border-0"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
