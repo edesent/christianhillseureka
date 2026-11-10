@@ -31,7 +31,14 @@ export type Sermon = {
  * New sermons go here, newest first. `date` is YYYY-MM-DD.
  * Leave the array empty and the site says the next message is posted after Sunday.
  */
-export const recent: { date: string; title: string; text?: string; summary?: string; url?: string }[] = [];
+export const recent: { date: string; title: string; text?: string; summary?: string; url?: string }[] = [
+  {
+    date: "2026-11-08",
+    title: "This week's message",
+    summary: "Recorded live and posted to Facebook, like every Sunday has been for the last four years.",
+    url: "https://www.facebook.com/share/19shHv53UL/",
+  },
+];
 
 export const archive: { year: number; note?: string; items: Sermon[] }[] = [
   {
