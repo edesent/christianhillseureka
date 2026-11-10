@@ -80,10 +80,8 @@ Preview: https://christianhillseureka.elijahdesent.com (hidden from search engin
 
 ## Confirm with the church
 
-1. **What time is Sunday worship?** Nothing online says. The site shows
-   **10:30 a.m.** as a placeholder (`services` in `src/lib/site.ts`). The only
-   clue found was a Facebook post of 11 Oct 2026 about breakfast at 10 “before
-   church service”. **Fix this before the site goes live.**
+1. ~~What time is Sunday worship?~~ **Confirmed 10 Nov 2026 by Pastor Jerry: 10:30 a.m.**,
+   matching the placeholder already on the site.
 2. **The Thanksgiving meal — what date and time?** The grant form only said
    “Thanksgiving meal”. The event in `src/lib/site.ts` currently reads
    “Date to be announced — call the church” and expires on 29 Nov 2026.
