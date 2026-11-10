@@ -56,14 +56,15 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="relative min-h-[22rem] lg:min-h-[34rem]">
+          <div className="relative min-h-[26rem] sm:min-h-[32rem] lg:min-h-[34rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/photos/pastor-jerry-preaching.jpg"
               alt="Pastor Jerry Burns preaching in the Lodge, 1 Corinthians 13 up on the screen behind him, the congregation listening at round tables and a yellow dog asleep on the floor"
-              className="h-full w-full object-cover object-[60%_center]"
+              className="h-full w-full object-cover object-[68%_30%] lg:object-[62%_center]"
             />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-ink via-ink/25 to-transparent lg:w-24" />
+            {/* only on the split layout: softens the seam where the photo meets the copy */}
+            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-ink to-transparent lg:block" />
           </div>
         </div>
       </section>

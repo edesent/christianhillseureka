@@ -41,8 +41,8 @@ Preview: https://christianhillseureka.elijahdesent.com (hidden from search engin
 
 **The concept: the sermon, back on the air.**
 
-- Between 2010 and 2014 Pastor Jerry typed **128 sermon titles by hand** onto the
-  old church page (`christianhillscamp.weebly.com/pastor-jerrys-sermons.html`) —
+- Between 2010 and 2014 Pastor Jerry typed **every sermon title by hand** onto the
+  old church page (`christianhillscamp.weebly.com/pastor-jerrys-sermons.html`) — 127 of them, the count the site prints from `archiveCount` —
   with his own asterisk rating beside the ones that mattered most (*Please Dont
   Jump! Matt 4:8* got nine), and notes like *“tech problems only have part of
   ser.. Sorry”*. Every recording lived on easywebvideo.com, which closed, so the

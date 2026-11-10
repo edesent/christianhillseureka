@@ -68,7 +68,6 @@ export default function Visit() {
                 title={`Map to ${church.name}`}
                 src={`https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`}
                 className="h-full w-full"
-                loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
