@@ -140,7 +140,7 @@ export default function Home() {
           </div>
           <div data-reveal>
             <SunriseMark className="h-10 w-24 text-gold" />
-            <h2 className="display mt-5 text-3xl sm:text-4xl">A small church on eighty-three acres.</h2>
+            <h2 className="display mt-5 text-3xl sm:text-4xl">A small church on seventy-four acres.</h2>
             <blockquote className="display-md mt-6 border-l-2 border-ember pl-5 text-xl leading-snug">
               “{church.welcome}”
             </blockquote>
