@@ -9,8 +9,8 @@
  *    by mail: their own site, christianhillscamp.weebly.com (home + contact).
  *  - "over 35 years ... in ministry" and the church meeting at the camp:
  *    the Christian Hills Camp Facebook post of 11 October 2026.
- *  - Service TIME is not published anywhere; 10:30 is a placeholder.
- *    See "Confirm with the church" in README.md.
+ *  - Service time (10:30) and the camp's size (74 acres) confirmed directly by
+ *    Pastor Jerry Burns, 10 November 2026.
  */
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://christianhillseureka.elijahdesent.com";
