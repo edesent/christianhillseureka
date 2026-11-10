@@ -62,7 +62,7 @@ export default function About() {
               spiritual hospital.”
             </p>
             <p>
-              That hospital is eighty-three wooded acres in Greenwood County, a few miles east of Eureka. They bought it,
+              That hospital is seventy-four wooded acres in Greenwood County, a few miles east of Eureka. They bought it,
               moved onto it, and opened it — camps, retreats, reunions, weddings, counselling, all of it on donations.
               Their daughter Abbey and her husband Jason Zimmerman live on campus too.
             </p>
