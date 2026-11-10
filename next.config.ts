@@ -12,6 +12,10 @@ const nextConfig: NextConfig = {
       { source: "/giving", destination: "/give", permanent: true },
       { source: "/donate", destination: "/give", permanent: true },
       { source: "/services", destination: "/visit", permanent: true },
+      // Their old Weebly paths, in case anyone saved one.
+      { source: "/pastor-jerrys-sermons.html", destination: "/sermons", permanent: true },
+      { source: "/sermon", destination: "/sermons", permanent: true },
+      { source: "/map", destination: "/visit", permanent: true },
     ];
   },
 };

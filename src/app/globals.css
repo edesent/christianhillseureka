@@ -1,16 +1,36 @@
 @import "tailwindcss";
 
-/* TODO(demo) colours from THEIR logo, sign, building or old site. */
+/*
+ * Colours taken from their own material:
+ *  --ink    the black brush ink of the Christian Hills logo
+ *  --paper  the cream paper texture their Weebly site sits on
+ *  --wood   the weathered plank background of that site
+ *  --ember  the Flint Hills sunset over their pond (public/photos/flint-hills-sunset.jpg)
+ *  --gold   the rising sun in their logo
+ *  --pine   the camp treeline
+ */
 :root {
-  --paper: #ffffff;
-  --ink: #111111;
-  --accent: #444444;
+  --paper: #faf4e8;
+  --paper-2: #f2e8d5;
+  --ink: #221711;
+  --ink-2: #3a2a1e;
+  --wood: #4e3524;
+  --ember: #bf3f16;
+  --gold: #d9a441;
+  --pine: #2d3f33;
+  --muted: #6d5a49;
 }
 
 @theme inline {
   --color-paper: var(--paper);
+  --color-paper2: var(--paper-2);
   --color-ink: var(--ink);
-  --color-accent: var(--accent);
+  --color-ink2: var(--ink-2);
+  --color-wood: var(--wood);
+  --color-ember: var(--ember);
+  --color-gold: var(--gold);
+  --color-pine: var(--pine);
+  --color-muted: var(--muted);
   /* Set by next/font/local variables in layout.tsx */
   --font-display: var(--font-display, ui-serif, Georgia, serif);
   --font-sans: var(--font-body, ui-sans-serif, system-ui, sans-serif);
@@ -25,6 +45,13 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--ink);
 }
 
 /* Custom classes must live in @layer components or Tailwind utilities can't override them. */
@@ -33,6 +60,79 @@ body {
   .time {
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.03;
+  }
+
+  .display-md {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.12;
+  }
+
+  /* Small all-caps label. Tracking kept modest so it never looks like a badge. */
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.75rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.85rem 1.5rem;
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .btn-gold:hover {
+    background: #e8b65a;
+  }
+
+  .btn-ink {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .btn-ink:hover {
+    background: var(--wood);
+  }
+
+  .btn-outline {
+    border: 1.5px solid currentColor;
+  }
+  .btn-outline:hover {
+    background: rgba(217, 164, 65, 0.16);
+  }
+
+  /* Text sitting on a photo: a wash AND a shadow, never one alone. */
+  .on-photo {
+    text-shadow: 0 2px 18px rgba(20, 12, 6, 0.65), 0 1px 3px rgba(20, 12, 6, 0.5);
+  }
+
+  .rule-gold {
+    border-top: 2px solid var(--gold);
+  }
+
+  /* The sermon list keeps Pastor Jerry's own spelling and his asterisks. */
+  .stars {
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    font-size: 0.82em;
   }
 
   /* Scroll reveals. Content is visible without JavaScript. */

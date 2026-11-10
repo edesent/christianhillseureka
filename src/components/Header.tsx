@@ -1,0 +1,80 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import Logo from "./Logo";
+import Phone from "./Phone";
+import { nav } from "@/lib/site";
+
+/**
+ * The phone menu is rendered as a SIBLING of the <header>, never inside it:
+ * a blurred/translucent header creates a containing block and a position:fixed
+ * panel inside it ends up invisible and untappable.
+ */
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const path = usePathname();
+
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-ink text-paper">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
+          <Link href="/" aria-label="Christian Hills Church, home" className="text-gold">
+            <Logo stacked={false} className="text-paper [&_svg]:text-gold" />
+          </Link>
+
+          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+            {nav.map((n) => (
+              <Link
+                key={n.href}
+                href={n.href}
+                className={`eyebrow transition-colors hover:text-gold ${path.startsWith(n.href) ? "text-gold" : "text-paper/90"}`}
+              >
+                {n.short}
+              </Link>
+            ))}
+            <Phone className="btn btn-gold !py-2 !px-4 text-sm" fallback="Call us" />
+          </nav>
+
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="phone-menu"
+            className="eyebrow flex items-center gap-2 rounded-sm border border-paper/30 px-3 py-2 lg:hidden"
+          >
+            {open ? "Close" : "Menu"}
+          </button>
+        </div>
+      </header>
+
+      {open ? (
+        <div id="phone-menu" className="fixed inset-0 z-50 flex flex-col bg-ink text-paper lg:hidden">
+          <div className="flex items-center justify-between px-5 py-3 border-b border-white/10">
+            <Logo stacked={false} className="text-paper [&_svg]:text-gold" />
+            <button type="button" onClick={() => setOpen(false)} className="eyebrow rounded-sm border border-paper/30 px-3 py-2">
+              Close
+            </button>
+          </div>
+          <nav className="flex flex-1 flex-col justify-center gap-1 px-7 pb-16" aria-label="Main">
+            {nav.map((n) => (
+              <Link key={n.href} href={n.href} className="display-md border-b border-white/10 py-4 text-3xl">
+                {n.label}
+              </Link>
+            ))}
+            <Phone className="btn btn-gold mt-8 justify-center" fallback="Call us" />
+          </nav>
+        </div>
+      ) : null}
+    </>
+  );
+}

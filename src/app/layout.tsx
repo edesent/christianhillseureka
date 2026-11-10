@@ -1,25 +1,37 @@
 import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import Footer from "@/components/Footer";
+import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
-import { church, isDemo, pastor, siteUrl } from "@/lib/site";
+import { church, isDemo, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 // Dated things (the next service, events that expire) switch over on their own; re-render hourly.
 export const revalidate = 3600;
 
-// Fonts must be self-hosted (next/font/google can fail the build on Vercel):
-//   bash scripts/get-font.sh "Young Serif" 400        -> src/fonts/young-serif-400.woff2
-// then load them here with next/font/local and put the variables on <html>:
-//
-//   import localFont from "next/font/local";
-//   const display = localFont({ src: "../fonts/young-serif-400.woff2", variable: "--font-display", display: "swap" });
-//   <html lang="en" className={`${display.variable} ${body.variable}`}>
+const display = localFont({
+  src: "../fonts/bitter.woff2",
+  variable: "--font-display",
+  weight: "400 900",
+  display: "swap",
+});
 
-const description = `TODO(demo) one or two plain sentences: ${church.name} in <town>, service times, ${pastor.title} ${pastor.name}.`;
+const body = localFont({
+  src: [
+    { path: "../fonts/barlow-400.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/barlow-600.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-body",
+  display: "swap",
+});
+
+const description =
+  "Christian Hills Church meets Sunday mornings in the Lodge at Christian Hills Camp, 1264 M50 Road, Eureka, Kansas. Pastor Jerry Burns. The week’s sermon is posted here.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: church.name,
+    default: `${church.name} · Eureka, Kansas`,
     template: `%s · ${church.short}`,
   },
   description,
@@ -28,15 +40,14 @@ export const metadata: Metadata = {
     siteName: church.name,
     title: church.name,
     description,
-    // TODO(demo) one of their real photos, e.g. /photos/front.jpg
-    images: [],
+    images: ["/photos/pastor-jerry-preaching.jpg"],
   },
   twitter: { card: "summary_large_image" },
   robots: isDemo ? { index: false, follow: false } : undefined,
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff", // TODO(demo)
+  themeColor: "#221711",
 };
 
 const jsonLd = {
@@ -58,14 +69,20 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
-        {/* TODO(demo) <Header /> — render the phone menu as a SIBLING of any backdrop-blur header, never inside it */}
-        <main>{children}</main>
-        {/* TODO(demo) <Footer /> */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:bg-gold focus:px-4 focus:py-2"
+        >
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
         <Reveal />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Demo tracking (CRM → Demo Tracking). Remove at go-live. */}

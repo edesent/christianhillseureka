@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
-import { nav, siteUrl } from "@/lib/site";
+import { events, nav, siteUrl } from "@/lib/site";
+import { nowInChurch } from "@/lib/schedule";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", ...nav.map((n) => n.href)].map((p) => ({
+  const today = nowInChurch().date;
+  const live = events.filter((e) => e.href && e.endsOn >= today).map((e) => e.href!);
+  return ["", ...nav.map((n) => n.href), ...live].map((p) => ({
     url: `${siteUrl}${p}`,
     changeFrequency: "weekly",
     priority: p === "" ? 1 : 0.7,
