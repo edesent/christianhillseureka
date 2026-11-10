@@ -53,7 +53,7 @@ export const pastor = {
 export const campus = {
   name: "the Lodge at Christian Hills Camp",
   directions: "1¾ miles south of US Highway 54 on M50 Road",
-  acres: 83,
+  acres: 74,
 };
 
 /**
