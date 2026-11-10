@@ -115,7 +115,7 @@ export default function Visit() {
             <div data-reveal>
               <h3 className="display-md text-xl">Kids are fine</h3>
               <p className="mt-3 text-muted">
-                It is a camp — eighty-three acres of it. Children have run around this place for years and nobody minds
+                It is a camp — seventy-four acres of it. Children have run around this place for years and nobody minds
                 the noise.
               </p>
             </div>
