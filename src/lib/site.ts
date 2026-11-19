@@ -16,7 +16,7 @@
  *    content document and email, 19 November 2026.
  */
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://christianhillseureka.elijahdesent.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.christianhillschurch.org";
 
 /**
  * Preview hosts stay out of search. Once NEXT_PUBLIC_SITE_URL is set to the

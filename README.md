@@ -8,7 +8,7 @@ Requested through the Small Church Grant, November 2026. In his words, what he
 wanted on it was a **“weekly sermon”**, with a **Thanksgiving meal** coming up and
 **“nothing online yet”** for giving.
 
-Preview: https://christianhillseureka.elijahdesent.com (hidden from search engines; see “Going live”).
+Live: https://www.christianhillschurch.org (registered 2026-11-19, Amazon Registrar on the `greengreen` AWS profile, Vercel DNS). The old demo address and vercel.app 308 to www.
 
 ## Read this before editing (for people and AI assistants)
 
