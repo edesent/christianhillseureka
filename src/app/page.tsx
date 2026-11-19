@@ -6,6 +6,9 @@ import { archiveCount, starred } from "@/lib/sermons";
 import { fmtTime, relativeDay, upcoming } from "@/lib/schedule";
 import { campus, church, services } from "@/lib/site";
 
+/** The sunset behind the hero. Options: hero-fire-ring.jpg, hero-pond.jpg, hero-cross.jpg */
+const HERO_BG = "/photos/hero-fire-ring.jpg";
+
 export default function Home() {
   const sunday = services[0];
   const soon = upcoming(3).filter((e) => e.kind === "event");
@@ -13,14 +16,27 @@ export default function Home() {
   return (
     <>
       {/* ---------------------------------------------------------------- hero
-          Split: the words on ink, the photo uncropped beside them. The photo is
-          a full Sunday in the Lodge, hands raised under the autumn leaves. */}
-      <section className="bg-ink text-paper">
-        <div className="mx-auto grid max-w-7xl lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
-          <div className="flex flex-col justify-center px-5 py-14 sm:px-10 sm:py-20 lg:py-24">
-            <p className="eyebrow text-gold">{church.name}</p>
-            <h1 className="display mt-5 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]">{church.tagline}</h1>
-            <p className="mt-6 max-w-xl text-lg text-paper/80">
+          A Flint Hills sunset at the camp fills the whole width (Raylene's
+          photo, made HD and widened with ChatGPT). The words sit on a dark wash
+          on the left; a full Sunday in the Lodge sits on top, in a square. */}
+      <section className="relative overflow-hidden bg-ink text-paper">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={HERO_BG}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover object-[center_60%]"
+          fetchPriority="high"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink/60 to-transparent" />
+
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 sm:px-10 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:py-24">
+          <div>
+            <p className="eyebrow on-photo text-gold">{church.name}</p>
+            <h1 className="display on-photo mt-5 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
+              {church.tagline}
+            </h1>
+            <p className="on-photo mt-6 max-w-xl text-lg text-paper/90">
               A Spiritual Hospital where hurting people find hope, broken relationships find restoration, and weary souls
               encounter the healing love of Jesus Christ.
             </p>
@@ -29,19 +45,19 @@ export default function Home() {
               <Link href="/visit" className="btn btn-gold">
                 Plan your visit
               </Link>
-              <Link href="/about" className="btn btn-outline text-paper">
+              <Link href="/about" className="btn btn-outline bg-ink/30 text-paper">
                 Read our story
               </Link>
             </div>
 
-            <dl className="rule-gold mt-11 grid gap-x-8 gap-y-5 border-gold/50 pt-7 sm:grid-cols-2">
+            <dl className="rule-gold mt-11 grid gap-x-8 gap-y-5 border-gold/60 pt-7 sm:grid-cols-2">
               <div>
-                <dt className="eyebrow text-gold/90">Sunday worship</dt>
-                <dd className="time mt-1 text-2xl">{fmtTime(sunday.time24)}</dd>
+                <dt className="eyebrow on-photo text-gold">Sunday worship</dt>
+                <dd className="time on-photo mt-1 text-2xl">{fmtTime(sunday.time24)}</dd>
               </div>
               <div>
-                <dt className="eyebrow text-gold/90">Where</dt>
-                <dd className="mt-1 text-paper/85">
+                <dt className="eyebrow on-photo text-gold">Where</dt>
+                <dd className="on-photo mt-1 text-paper/90">
                   {campus.name}
                   <br />
                   <span className="time">{church.streetNumber}</span> {church.street}, {church.city}
@@ -50,15 +66,15 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="relative min-h-[24rem] sm:min-h-[30rem] lg:min-h-[34rem]">
+          <figure className="mx-auto w-full max-w-md lg:max-w-none">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/photos/worship-in-the-lodge.jpg"
               alt="A full Sunday in the Lodge: rows of people with hands raised, the words of “My chains are gone” on the screen, paper lanterns and autumn leaves hung from the ceiling"
-              className="h-full w-full object-cover object-[45%_center]"
+              className="aspect-square w-full border-4 border-paper object-cover object-[40%_center] shadow-2xl shadow-black/50"
             />
-            <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-ink to-transparent lg:block" />
-          </div>
+            <figcaption className="on-photo mt-3 text-sm text-paper/80">Sunday morning in the Lodge.</figcaption>
+          </figure>
         </div>
       </section>
 

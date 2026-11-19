@@ -187,18 +187,19 @@ export default function About() {
         </div>
       </article>
 
-      <section className="bg-paper2">
-        <div className="mx-auto max-w-6xl px-5 py-16">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/photos/pond-sunset.jpg"
-            alt="Sundown over the pond at Christian Hills, two tall pines dark against a pink and orange sky and the Flint Hills stretching away"
-            className="max-h-[38rem] w-full object-cover"
-            loading="lazy"
-          />
-          <p className="mt-4 text-sm text-muted">Sundown over the pond at Christian Hills.</p>
-        </div>
-      </section>
+      {/* Full width, edge to edge: Raylene's pond sunset, made HD and widened with ChatGPT. */}
+      <figure className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/photos/hero-pond.jpg"
+          alt="Sundown over the pond at Christian Hills, two tall pines dark against a pink and orange sky and the Flint Hills stretching away"
+          className="h-[60vh] min-h-[22rem] w-full object-cover object-[center_55%] sm:h-[75vh]"
+          loading="lazy"
+        />
+        <figcaption className="on-photo absolute bottom-4 left-5 text-sm text-paper/90 sm:left-10">
+          Sundown over the pond at Christian Hills.
+        </figcaption>
+      </figure>
     </>
   );
 }
