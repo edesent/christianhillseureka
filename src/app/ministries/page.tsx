@@ -136,7 +136,7 @@ export default function Ministries() {
               The request form only asks how to reach you. Please don’t put private details on it. Raylene will call
               you, and the rest stays between you.
             </p>
-            <Link href="/forms#counseling" className="btn btn-ink mt-7">
+            <Link href="/counseling" className="btn btn-ink mt-7">
               Ask for an appointment
             </Link>
           </div>

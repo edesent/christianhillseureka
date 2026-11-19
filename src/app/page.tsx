@@ -201,7 +201,7 @@ export default function Home() {
                 text: "Camps, retreats, family reunions and weddings at the stone chapel.",
               },
               {
-                href: "/ministries#counseling",
+                href: "/counseling",
                 img: "/photos/jerry-raylene-ministering.jpg",
                 alt: "Raylene speaking at the pulpit while Jerry stands beside her",
                 title: "Counseling & Family Restoration",
@@ -256,7 +256,7 @@ export default function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <PrayerButton className="btn btn-outline text-paper">Ask for prayer</PrayerButton>
-              <Link href="/forms#counseling" className="btn btn-outline text-paper">
+              <Link href="/counseling" className="btn btn-outline text-paper">
                 Counseling
               </Link>
             </div>

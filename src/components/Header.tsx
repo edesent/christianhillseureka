@@ -34,12 +34,12 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink text-paper">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 2xl:max-w-[90rem]">
           <Link href="/" aria-label="Christian Hills Church & Camp, home" className="text-gold">
             <Logo stacked={false} className="text-paper [&_svg]:text-gold" />
           </Link>
 
-          <nav className="hidden items-center gap-5 xl:flex 2xl:gap-6" aria-label="Main">
+          <nav className="hidden items-center gap-4 xl:flex 2xl:gap-6" aria-label="Main">
             {nav.map((n) => (
               <Link
                 key={n.href}
@@ -50,7 +50,8 @@ export default function Header() {
               </Link>
             ))}
             <PrayerButton className="btn btn-outline whitespace-nowrap !py-2 !px-3.5 text-sm text-paper">Prayer request</PrayerButton>
-            <Phone className="btn btn-gold whitespace-nowrap !py-2 !px-3.5 text-sm" fallback="Call us" />
+            {/* No room for the number beside 9 links until 2xl; it is in the footer and on every page. */}
+            <Phone className="btn btn-gold hidden whitespace-nowrap !py-2 !px-3.5 text-sm 2xl:inline-flex" fallback="Call us" />
           </nav>
 
           <button

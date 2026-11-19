@@ -143,6 +143,7 @@ export const nav: { href: string; label: string; short: string }[] = [
   { href: "/beliefs", label: "What we believe", short: "What we believe" },
   { href: "/visit", label: "Where to find us", short: "Where to find us" },
   { href: "/ministries", label: "Ministries & classes", short: "Ministries" },
+  { href: "/counseling", label: "Counseling", short: "Counseling" },
   { href: "/sermons", label: "Sermons", short: "Sermons" },
   { href: "/forms", label: "Forms", short: "Forms" },
   { href: "/give", label: "Give", short: "Give" },
