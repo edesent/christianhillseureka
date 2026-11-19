@@ -11,6 +11,9 @@
  *    the Christian Hills Camp Facebook post of 11 October 2026.
  *  - Service time (10:30) and the camp's size (74 acres) confirmed directly by
  *    Pastor Jerry Burns, 10 November 2026.
+ *  - Name "Christian Hills Church & Camp", the tagline, the Spiritual Hospital
+ *    mission, the story, the ministries and the class list: Raylene Burns'
+ *    content document and email, 19 November 2026.
  */
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://christianhillseureka.elijahdesent.com";
@@ -25,15 +28,22 @@ export const isDemo = /(\.dfd\.llc|\.vercel\.app|\.elijahdesent\.com)$/.test(new
 export const TZ = "America/Chicago";
 
 export const church = {
-  name: "Christian Hills Church",
+  name: "Christian Hills Church & Camp",
   short: "Christian Hills",
+  /** Their tagline, as Raylene wrote it. (The banner in the Lodge says "Trail Home"; she wrote "Road Home" for the site.) */
+  tagline: "Your Family’s Road Home!",
   street: "M50 Road",
   streetNumber: "1264",
   city: "Eureka",
   stateCode: "KS",
   state: "Kansas",
   zip: "67045",
-  /** Their own mission statement, word for word from their old site. */
+  /** The mission, in Raylene's words (content document, November 2026). */
+  mission: [
+    "We are not a museum for saints.",
+    "We are a Spiritual Hospital for sinners, where Jesus Christ is the Great Physician.",
+  ],
+  /** The mission statement from their old Weebly site, kept for the story page. */
   welcome:
     "To share the love of God to the lost and broken-hearted, renewing and restoring lost and broken relationships with the LORD and families.",
   /** 3165191480 — the number the church publishes itself. Never type digits into a page. */
@@ -124,11 +134,33 @@ export const giving = {
   label: "Give online",
 };
 
-/** Keep labels short: long uppercase labels wrap and break the header on phones. */
+/**
+ * Raylene asked for Who / What / Where tabs. `label` shows in the phone menu and
+ * footer; `short` in the desktop bar (keep it short or the bar wraps).
+ */
 export const nav: { href: string; label: string; short: string }[] = [
+  { href: "/about", label: "Who we are", short: "Who we are" },
+  { href: "/beliefs", label: "What we believe", short: "What we believe" },
+  { href: "/visit", label: "Where to find us", short: "Where to find us" },
+  { href: "/ministries", label: "Ministries & classes", short: "Ministries" },
   { href: "/sermons", label: "Sermons", short: "Sermons" },
-  { href: "/visit", label: "Plan a visit", short: "Visit" },
-  { href: "/about", label: "Our story", short: "Story" },
+  { href: "/forms", label: "Forms", short: "Forms" },
   { href: "/give", label: "Give", short: "Give" },
-  { href: "/contact", label: "Contact", short: "Contact" },
 ];
+
+/**
+ * Classes Christian Hills offers from time to time. People tick the ones they
+ * are interested in on /forms#classes and Pastor Jerry and Raylene get in touch
+ * when one is starting. Add, remove or reword freely; `length` is shown as is.
+ */
+export const classes: { id: string; name: string; length: string; about?: string }[] = [
+  { id: "breaking-the-cycle", name: "Breaking the Cycle of Hurtful Family Experiences", length: "12 weeks" },
+  { id: "connected-in-christ", name: "Connected in Christ", length: "6 weeks", about: "Marriage" },
+  { id: "membership", name: "CHC Membership Class", length: "2–3 hours" },
+  { id: "fundamentals", name: "Fundamentals of Faith", length: "13 weeks" },
+  { id: "relational-evangelism", name: "Relational Evangelism", length: "4 weeks" },
+  { id: "fantastic-families", name: "Fantastic Families", length: "6 weeks", about: "Parenting" },
+];
+
+/** The nonprofit behind the counseling and Connected in Christ (per Raylene's document). */
+export const nonprofit = "Family Restoration Center, Inc.";

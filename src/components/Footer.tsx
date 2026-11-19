@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
 import Phone from "./Phone";
-import { church, campus, nav, pastor } from "@/lib/site";
+import { church, campus, nav, nonprofit, pastor } from "@/lib/site";
 import { fmtTime } from "@/lib/schedule";
 import { services } from "@/lib/site";
 
@@ -11,7 +11,8 @@ export default function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <Logo className="items-start text-paper [&_svg]:text-gold [&>span]:text-left" />
-          <p className="mt-5 max-w-xs text-sm text-paper/70">
+          <p className="display-md mt-5 text-lg text-gold">{church.tagline}</p>
+          <p className="mt-3 max-w-xs text-sm text-paper/70">
             {pastor.styled} and Raylene Burns, {campus.name}, out on the Flint Hills east of Eureka.
           </p>
         </div>
@@ -49,6 +50,11 @@ export default function Footer() {
               </li>
             ))}
             <li>
+              <Link href="/contact" className="text-paper/85 hover:text-gold">
+                Contact
+              </Link>
+            </li>
+            <li>
               <a href={church.facebook} className="text-paper/85 hover:text-gold" rel="noreferrer">
                 Facebook
               </a>
@@ -58,9 +64,15 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-paper/50">
-          {church.name} is part of the Christian Hills Camp ministry, a 501(c)(3) non-profit. Gifts are tax deductible.
-        </p>
+        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-x-8 gap-y-2 px-5 py-6 text-xs text-paper/50">
+          <p>
+            Christian Hills is a 501(c)(3) non-profit and gifts are tax deductible. Counseling and Connected in Christ are
+            ministries of {nonprofit}
+          </p>
+          <Link href="/privacy" className="hover:text-gold">
+            Privacy
+          </Link>
+        </div>
       </div>
     </footer>
   );

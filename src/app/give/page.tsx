@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Phone from "@/components/Phone";
 import { church, giving } from "@/lib/site";
 
@@ -19,8 +18,7 @@ export default function Give() {
             This place has run on gifts since the day they bought it.
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-paper/80">
-            Camps, retreats, counselling, the Sunday gathering — none of it is charged for. It is all covered by people
-            who decide to cover it.
+            Camps, retreats, counseling, the Sunday gathering — all of it is carried by people who decide to carry it.
           </p>
         </div>
       </section>
@@ -56,17 +54,13 @@ export default function Give() {
             </div>
           ) : (
             <div className="sm:col-span-2 bg-paper2 p-7">
-              <h2 className="display text-2xl">Online giving isn’t set up yet</h2>
+              <h2 className="display text-2xl">Online giving is coming</h2>
               <p className="mt-4 max-w-2xl text-muted">
-                A lot of people would give on a Sunday they can’t make it, if there were a way to. Cash App, Givelify
-                and Tithe.ly are all free or close to it for a church this size, and they take about twenty minutes to
-                set up. Say the word and we will put one in place and put the button right here.
+                A way to give from your phone is being set up and the button will appear right here. Until then, give
+                on Sunday or by mail — or call and we’ll help.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link href="/contact" className="btn btn-ink">
-                  Ask us to set it up
-                </Link>
-                <Phone className="btn btn-outline text-ink" fallback="Call the church" />
+                <Phone className="btn btn-ink" fallback="Call the church" />
               </div>
             </div>
           )}

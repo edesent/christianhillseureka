@@ -34,7 +34,12 @@ Preview: https://christianhillseureka.elijahdesent.com (hidden from search engin
 | Online giving | `giving.url` in `src/lib/site.ts` |
 | Address, phone, Facebook | `church` in `src/lib/site.ts` |
 | Pastor | `pastor` in `src/lib/site.ts` |
-| Navigation | `nav` in `src/lib/site.ts` |
+| Navigation (Who / What / Where tabs) | `nav` in `src/lib/site.ts` |
+| Classes list (Ministries page + class sign-up form) | `classes` in `src/lib/site.ts` |
+| Name, tagline, Spiritual Hospital mission | `church` in `src/lib/site.ts` |
+| What we believe | `src/app/beliefs/page.tsx`. **Draft: Pastor Jerry must approve the wording** |
+| The story (Jerry and Raylene’s own words) | `src/app/about/page.tsx` |
+| Forms (prayer, counseling, Kids Church, membership, classes) | `src/components/Forms.tsx` + `src/app/api/form/route.ts` |
 | Photos | `public/photos/`. Alt text sits beside each image where it is used |
 
 ## How it works
@@ -121,6 +126,15 @@ Preview: https://christianhillseureka.elijahdesent.com (hidden from search engin
   `src/components/Phone.tsx`. Never type the digits into a page.
 - No raw email addresses on the site. Link to `/contact`.
 - The sermon board shows no sermon it does not have.
+
+## Forms
+
+Every form posts to `/api/form`, which emails the church through Resend:
+`RESEND_API_KEY` (the team-shared DFD key, linked to this project), `FORM_TO`
+(comma list of who gets them) and optional `FORM_FROM` (must be `@dfd.llc`).
+`FORM_WEBHOOK_URL` (Slack) also works. With neither set, forms answer 503 and
+tell people to call. The counseling form deliberately collects only contact
+details; never add a free-text “what’s going on” box to it.
 
 ## Going live
 

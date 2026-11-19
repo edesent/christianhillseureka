@@ -60,17 +60,17 @@ export default function Logo({
         <SunriseMark className="h-7 w-[3.9rem] shrink-0" />
         <span className="display-md leading-none">
           <span className="block whitespace-nowrap text-[1.06rem] tracking-[0.1em] uppercase">Christian Hills</span>
-          <span className="block text-[0.7rem] tracking-[0.32em] uppercase opacity-80">Church</span>
+          <span className="block whitespace-nowrap text-[0.7rem] tracking-[0.32em] uppercase opacity-80">Church &amp; Camp</span>
         </span>
       </span>
     );
   }
   return (
     <span className={`flex flex-col items-center ${className}`}>
-      <SunriseMark className="h-14 w-[8rem]" title="Christian Hills Church" />
+      <SunriseMark className="h-14 w-[8rem]" title="Christian Hills Church & Camp" />
       <span className="display-md mt-1 text-center leading-none">
         <span className="block whitespace-nowrap text-[1.5rem] tracking-[0.12em] uppercase">Christian Hills</span>
-        <span className="mt-1 block text-[0.78rem] tracking-[0.42em] uppercase opacity-80">Church</span>
+        <span className="mt-1 block text-[0.78rem] tracking-[0.42em] uppercase opacity-80">Church &amp; Camp</span>
       </span>
     </span>
   );

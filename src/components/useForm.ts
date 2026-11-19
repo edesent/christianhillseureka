@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-export type FormKind = "prayer" | "contact";
+export type FormKind = "prayer" | "contact" | "counseling" | "kids" | "membership" | "classes";
 
 /** Fetches a signed load-time token and posts a form to /api/form. */
 export function useForm(kind: FormKind) {

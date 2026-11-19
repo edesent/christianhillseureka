@@ -4,7 +4,7 @@ import Phone from "@/components/Phone";
 import { SunriseMark } from "@/components/Logo";
 import { archiveCount, starred } from "@/lib/sermons";
 import { fmtTime, relativeDay, upcoming } from "@/lib/schedule";
-import { campus, church, pastor, services } from "@/lib/site";
+import { campus, church, services } from "@/lib/site";
 
 export default function Home() {
   const sunday = services[0];
@@ -13,30 +13,24 @@ export default function Home() {
   return (
     <>
       {/* ---------------------------------------------------------------- hero
-          Split: the words on ink, the photo uncropped beside them. Pastor Jerry
-          stands right of centre in that frame, so cropping him into a banner
-          would cut him in half. */}
+          Split: the words on ink, the photo uncropped beside them. The photo is
+          a full Sunday in the Lodge, hands raised under the autumn leaves. */}
       <section className="bg-ink text-paper">
-        <div className="mx-auto grid max-w-7xl lg:grid-cols-[1fr_1.05fr] lg:items-stretch">
+        <div className="mx-auto grid max-w-7xl lg:grid-cols-[1fr_1.1fr] lg:items-stretch">
           <div className="flex flex-col justify-center px-5 py-14 sm:px-10 sm:py-20 lg:py-24">
-            <p className="eyebrow text-gold">
-              {church.city}, {church.state} · Sundays
-            </p>
-            <h1 className="display mt-5 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]">
-              The sermon, back on the air.
-            </h1>
+            <p className="eyebrow text-gold">{church.name}</p>
+            <h1 className="display mt-5 text-[2.9rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem]">{church.tagline}</h1>
             <p className="mt-6 max-w-xl text-lg text-paper/80">
-              {pastor.styled} has been preaching and teaching God’s Word for more than thirty-five years. From this
-              Sunday the week’s message goes up on this page — and the{" "}
-              <span className="time">{archiveCount}</span> he preached before are back too.
+              A Spiritual Hospital where hurting people find hope, broken relationships find restoration, and weary souls
+              encounter the healing love of Jesus Christ.
             </p>
 
             <div className="mt-9 flex flex-wrap gap-3">
-              <Link href="/sermons" className="btn btn-gold">
-                The sermons
+              <Link href="/visit" className="btn btn-gold">
+                Plan your visit
               </Link>
-              <Link href="/visit" className="btn btn-outline text-paper">
-                Plan a visit
+              <Link href="/about" className="btn btn-outline text-paper">
+                Read our story
               </Link>
             </div>
 
@@ -56,15 +50,55 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="relative min-h-[26rem] sm:min-h-[32rem] lg:min-h-[34rem]">
+          <div className="relative min-h-[24rem] sm:min-h-[30rem] lg:min-h-[34rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/photos/pastor-jerry-preaching.jpg"
-              alt="Pastor Jerry Burns preaching in the Lodge, 1 Corinthians 13 up on the screen behind him, the congregation listening at round tables and a yellow dog asleep on the floor"
-              className="h-full w-full object-cover object-[68%_30%] lg:object-[62%_center]"
+              src="/photos/worship-in-the-lodge.jpg"
+              alt="A full Sunday in the Lodge: rows of people with hands raised, the words of “My chains are gone” on the screen, paper lanterns and autumn leaves hung from the ceiling"
+              className="h-full w-full object-cover object-[45%_center]"
             />
-            {/* only on the split layout: softens the seam where the photo meets the copy */}
             <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-ink to-transparent lg:block" />
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------- welcome */}
+      <section className="bg-paper">
+        <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:py-24 lg:grid-cols-[1.2fr_1fr]">
+          <div data-reveal>
+            <p className="eyebrow text-ember">Welcome</p>
+            <h2 className="display mt-4 text-3xl sm:text-5xl">Come as you are. There’s a place for you here.</h2>
+            <div className="mt-7 space-y-5 text-lg text-muted">
+              <p>
+                Life has a way of taking us down roads we never expected. Some are filled with joy, while others leave us
+                carrying heartache, disappointment, or questions about where we belong. At Christian Hills Church, we
+                believe no matter where life’s journey has taken you, there’s hope in Jesus Christ and room for you in His
+                family.
+              </p>
+              <p>
+                We’re not interested in pretending that life is perfect or that people have it all together. We’re a
+                family of imperfect people serving a perfect Savior. Whether you’re searching for a church home, longing
+                for a fresh start, or simply needing a place to catch your breath, we invite you to come experience the
+                love of Christ.
+              </p>
+              <p className="text-ink">There’s room for you here. Welcome home!</p>
+            </div>
+          </div>
+          <div className="lg:pt-16" data-reveal>
+            <figure className="bg-ink p-8 text-paper sm:p-10">
+              <SunriseMark className="h-9 w-20 text-gold" />
+              <blockquote className="mt-6">
+                <p className="display text-3xl leading-tight">{church.mission[0]}</p>
+                <p className="display-md mt-3 text-2xl leading-snug text-gold">{church.mission[1]}</p>
+              </blockquote>
+              <figcaption className="mt-6 text-paper/70">
+                Many ministries. One mission. We welcome people as they are, teach God’s Word, offer compassionate
+                support, and point individuals and families toward restoration in Christ.
+              </figcaption>
+            </figure>
+            <Link href="/beliefs" className="btn btn-outline mt-6 text-ink">
+              What we believe
+            </Link>
           </div>
         </div>
       </section>
@@ -127,31 +161,50 @@ export default function Home() {
         </div>
       </section>
 
-      {/* --------------------------------------------------------- who we are */}
+      {/* ---------------------------------------------------------- ministries */}
       <section className="bg-paper">
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:py-20 lg:grid-cols-2">
-          <div data-reveal>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/lodge-gathered.jpg"
-              alt="The church gathered in the Lodge at round tables with green, purple and blue cloths, paper lanterns and string lights strung across the ceiling"
-              className="w-full object-cover"
-            />
-          </div>
-          <div data-reveal>
-            <SunriseMark className="h-10 w-24 text-gold" />
-            <h2 className="display mt-5 text-3xl sm:text-4xl">A small church on seventy-four acres.</h2>
-            <blockquote className="display-md mt-6 border-l-2 border-ember pl-5 text-xl leading-snug">
-              “{church.welcome}”
-            </blockquote>
-            <p className="mt-6 text-lg text-muted">
-              {pastor.styled} and his wife Raylene bought the camp in the Flint Hills and moved their ministry out here.
-              They meet every week to worship, teach and learn, in the Lodge — round tables, coffee, and whoever walks
-              in. Some Sundays fifteen, some Sundays fifty.
-            </p>
-            <Link href="/about" className="btn btn-outline mt-8 text-ink">
-              Their story
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+          <div className="flex flex-wrap items-end justify-between gap-6" data-reveal>
+            <div className="max-w-2xl">
+              <p className="eyebrow text-ember">Ministries</p>
+              <h2 className="display mt-4 text-3xl sm:text-5xl">On {campus.acres} acres in the Flint Hills.</h2>
+            </div>
+            <Link href="/ministries" className="btn btn-ink">
+              Explore ministries
             </Link>
+          </div>
+
+          <div className="mt-10 grid gap-8 md:grid-cols-3">
+            {[
+              {
+                href: "/ministries#camp",
+                img: "/photos/chapel-wedding.jpg",
+                alt: "A wedding at the stone chapel, the bride and groom under the stone arch and guests filling the benches",
+                title: "Christian Hills Camp",
+                text: "Camps, retreats, family reunions and weddings at the stone chapel.",
+              },
+              {
+                href: "/ministries#counseling",
+                img: "/photos/jerry-raylene-ministering.jpg",
+                alt: "Raylene speaking at the pulpit while Jerry stands beside her",
+                title: "Counseling & Family Restoration",
+                text: "By appointment, with Raylene. Nothing private goes on a web form.",
+              },
+              {
+                href: "/ministries#classes",
+                img: "/photos/kids-church-room.jpg",
+                alt: "The Kids Church room with a pretend campfire, a teepee and small pine trees",
+                title: "Classes & Kids Church",
+                text: "Marriage, parenting, faith and membership classes, and a room just for kids.",
+              },
+            ].map((m) => (
+              <Link key={m.href} href={m.href} className="group block" data-reveal>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={m.img} alt={m.alt} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                <h3 className="display-md mt-4 text-xl group-hover:text-ember">{m.title}</h3>
+                <p className="mt-2 text-muted">{m.text}</p>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
@@ -162,8 +215,8 @@ export default function Home() {
           <div data-reveal>
             <h2 className="display text-3xl">Come out on Sunday</h2>
             <p className="mt-4 text-paper/80">
-              {campus.directions}. Gravel the last stretch, plenty of parking, no dress code. The Lodge is the long
-              building with the porch.
+              {campus.directions}. Gravel the last stretch, plenty of parking, no dress code. You don’t need to have
+              everything figured out.
             </p>
             <Link href="/visit" className="btn btn-gold mt-6">
               Directions and times
@@ -172,8 +225,7 @@ export default function Home() {
           <div data-reveal>
             <h2 className="display text-3xl">Giving</h2>
             <p className="mt-4 text-paper/80">
-              Christian Hills runs on gifts. There is no online giving set up yet — here is how to give today, and how
-              we can help set one up.
+              Christian Hills runs on gifts. Give on Sunday in the Lodge or by mail, and every gift is tax deductible.
             </p>
             <Link href="/give" className="btn btn-outline mt-6 text-paper">
               How to give
@@ -182,12 +234,17 @@ export default function Home() {
           <div data-reveal>
             <h2 className="display text-3xl">Need prayer?</h2>
             <p className="mt-4 text-paper/80">
-              Send it and it gets prayed over. Raylene is a therapist and the Burns have counselled families here for
-              years — ask and they will make time.
+              Send it and Pastor Jerry and Raylene will pray over it. If you’d like to talk to someone, ask for a
+              counseling appointment.
             </p>
-            <Link href="/contact" className="btn btn-outline mt-6 text-paper">
-              Ask for prayer
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/forms#prayer" className="btn btn-outline text-paper">
+                Ask for prayer
+              </Link>
+              <Link href="/forms#counseling" className="btn btn-outline text-paper">
+                Counseling
+              </Link>
+            </div>
             <p className="mt-6 text-sm text-paper/60">
               Or call: <Phone className="time underline decoration-gold underline-offset-4" fallback="the church office" />
             </p>
