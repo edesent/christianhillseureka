@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SermonBoard from "@/components/SermonBoard";
 import Phone from "@/components/Phone";
+import { PrayerButton } from "@/components/PrayerPopup";
 import { SunriseMark } from "@/components/Logo";
 import { archiveCount, starred } from "@/lib/sermons";
 import { fmtTime, relativeDay, upcoming } from "@/lib/schedule";
@@ -254,9 +255,7 @@ export default function Home() {
               counseling appointment.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/forms#prayer" className="btn btn-outline text-paper">
-                Ask for prayer
-              </Link>
+              <PrayerButton className="btn btn-outline text-paper">Ask for prayer</PrayerButton>
               <Link href="/forms#counseling" className="btn btn-outline text-paper">
                 Counseling
               </Link>

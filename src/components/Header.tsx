@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import Phone from "./Phone";
+import { PrayerButton } from "./PrayerPopup";
 import { nav } from "@/lib/site";
 
 /**
@@ -17,6 +18,12 @@ export default function Header() {
   const path = usePathname();
 
   useEffect(() => setOpen(false), [path]);
+  // The prayer popup opens on top; close the phone menu behind it.
+  useEffect(() => {
+    const close = () => setOpen(false);
+    window.addEventListener("open-prayer", close);
+    return () => window.removeEventListener("open-prayer", close);
+  }, []);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -32,7 +39,7 @@ export default function Header() {
             <Logo stacked={false} className="text-paper [&_svg]:text-gold" />
           </Link>
 
-          <nav className="hidden items-center gap-6 xl:flex" aria-label="Main">
+          <nav className="hidden items-center gap-5 xl:flex 2xl:gap-6" aria-label="Main">
             {nav.map((n) => (
               <Link
                 key={n.href}
@@ -42,7 +49,8 @@ export default function Header() {
                 {n.short}
               </Link>
             ))}
-            <Phone className="btn btn-gold !py-2 !px-4 text-sm" fallback="Call us" />
+            <PrayerButton className="btn btn-outline whitespace-nowrap !py-2 !px-3.5 text-sm text-paper">Prayer request</PrayerButton>
+            <Phone className="btn btn-gold whitespace-nowrap !py-2 !px-3.5 text-sm" fallback="Call us" />
           </nav>
 
           <button
@@ -71,7 +79,8 @@ export default function Header() {
                 {n.label}
               </Link>
             ))}
-            <Phone className="btn btn-gold mt-8 justify-center" fallback="Call us" />
+            <PrayerButton className="btn btn-outline mt-8 justify-center text-paper">Prayer request</PrayerButton>
+            <Phone className="btn btn-gold mt-3 justify-center" fallback="Call us" />
           </nav>
         </div>
       ) : null}

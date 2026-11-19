@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useForm } from "./useForm";
 import { classes } from "@/lib/site";
 
@@ -19,6 +19,8 @@ function Sent({ children }: { children: React.ReactNode }) {
 export function PrayerForm() {
   const { submit, status, error } = useForm("prayer");
   const [wantsCall, setWantsCall] = useState(false);
+  // The form can be on the page and in the popup at once, so ids must be unique.
+  const id = useId();
 
   if (status === "sent") return <Sent>Thank you. Pastor Jerry and Raylene will pray over this.</Sent>;
 
@@ -39,23 +41,23 @@ export function PrayerForm() {
       }}
     >
       <div>
-        <label className={label} htmlFor="p-request">
+        <label className={label} htmlFor={`${id}-p-request`}>
           What can we pray about?
         </label>
-        <textarea id="p-request" name="request" required rows={5} className={field} />
+        <textarea id={`${id}-p-request`} name="request" required rows={5} className={field} />
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label className={label} htmlFor="p-name">
+          <label className={label} htmlFor={`${id}-p-name`}>
             Your name (optional)
           </label>
-          <input id="p-name" name="name" className={field} autoComplete="name" />
+          <input id={`${id}-p-name`} name="name" className={field} autoComplete="name" />
         </div>
         <div>
-          <label className={label} htmlFor="p-contact">
+          <label className={label} htmlFor={`${id}-p-contact`}>
             Phone or email {wantsCall ? "" : "(optional)"}
           </label>
-          <input id="p-contact" name="contact" className={field} required={wantsCall} />
+          <input id={`${id}-p-contact`} name="contact" className={field} required={wantsCall} />
         </div>
       </div>
       <label className="flex items-start gap-3 text-muted">

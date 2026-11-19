@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Phone from "@/components/Phone";
+import { PrayerButton } from "@/components/PrayerPopup";
 import { SunriseMark } from "@/components/Logo";
 import { campus, church, services } from "@/lib/site";
 import { fmtDay, fmtTime, nextService } from "@/lib/schedule";
@@ -185,9 +186,7 @@ export default function Visit() {
               <Link href="/contact" className="btn btn-gold">
                 Send a message
               </Link>
-              <Link href="/forms#prayer" className="btn btn-outline text-paper">
-                Prayer request
-              </Link>
+              <PrayerButton className="btn btn-outline text-paper">Prayer request</PrayerButton>
             </div>
           </div>
         </div>
