@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Phone from "@/components/Phone";
+import TithelyGiveButton from "@/components/TithelyGiveButton";
 import { church, giving } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -51,9 +52,14 @@ export default function Give() {
           {giving.url ? (
             <div className="sm:col-span-2 rule-gold border-gold pt-6">
               <h2 className="display text-2xl">Online</h2>
-              <a href={giving.url} className="btn btn-gold mt-5" rel="noreferrer">
-                {giving.label}
-              </a>
+              <p className="mt-4 max-w-2xl text-muted">
+                Use Christian Hills&apos; secure Tithe.ly form to make your gift online.
+              </p>
+              <TithelyGiveButton
+                formId={giving.formId}
+                fallbackUrl={giving.url}
+                label={giving.label}
+              />
             </div>
           ) : (
             <div className="sm:col-span-2 bg-paper2 p-7">

@@ -131,6 +131,7 @@ export const events: SpecialEvent[] = [
  */
 export const giving = {
   provider: "Tithe.ly",
+  formId: "06d8cda5-0fdf-478a-a102-0244af07eab0",
   url: "https://give.tithe.ly/?formId=06d8cda5-0fdf-478a-a102-0244af07eab0",
   label: "Give online",
 };
