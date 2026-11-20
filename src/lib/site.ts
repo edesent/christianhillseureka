@@ -62,7 +62,8 @@ export const pastor = {
 /** Where the church gathers — the lodge at Christian Hills Camp. */
 export const campus = {
   name: "the Lodge at Christian Hills Camp",
-  directions: "1¾ miles south of US Highway 54 on M50 Road",
+  /** Raylene, Nov 2026: "Not quite a mile west of Eureka, M50 Rd is a blacktop road that goes South off 54." */
+  directions: "Not quite a mile west of Eureka, turn south off US Highway 54 onto M50 Road, a blacktop road. The camp is 1¾ miles down",
   acres: 74,
 };
 
@@ -144,6 +145,7 @@ export const nav: { href: string; label: string; short: string }[] = [
   { href: "/visit", label: "Where to find us", short: "Where to find us" },
   { href: "/ministries", label: "Ministries & classes", short: "Ministries" },
   { href: "/counseling", label: "Counseling", short: "Counseling" },
+  { href: "/gallery", label: "Gallery", short: "Gallery" },
   { href: "/sermons", label: "Sermons", short: "Sermons" },
   { href: "/forms", label: "Forms", short: "Forms" },
   { href: "/give", label: "Give", short: "Give" },

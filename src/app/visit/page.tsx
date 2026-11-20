@@ -203,8 +203,8 @@ export default function Visit() {
           />
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/photos/stone-chapel.jpg"
-            alt="About twenty-five people of all ages standing together under the open-air native-stone chapel, a cross set into the stone wall behind them"
+            src="/photos/stone-chapel-summer.jpg"
+            alt="The open-air native-stone chapel in summer, a cross set into the stone wall, wooden benches in the shade of the trees"
             className="h-full w-full object-cover"
             loading="lazy"
           />

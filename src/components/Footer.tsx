@@ -34,7 +34,7 @@ export default function Footer() {
             <br />
             {church.city}, {church.stateCode} {church.zip}
             <br />
-            <span className="text-paper/60">{campus.directions}</span>
+            <span className="text-paper/60">{campus.directions}.</span>
           </address>
           <Phone className="time mt-3 inline-block underline decoration-gold underline-offset-4" fallback="Call the church" />
         </div>

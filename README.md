@@ -32,6 +32,8 @@ Live: https://www.christianhillschurch.org (registered 2026-11-19, Amazon Regist
 | Service times | `services` in `src/lib/site.ts` |
 | A special event (drops off by itself after `endsOn`) | `events` in `src/lib/site.ts` |
 | Online giving | `giving.url` in `src/lib/site.ts` |
+| Gallery photos (new section first; empty sections hide) | `gallery` in `src/lib/gallery.ts`, files in `public/photos` |
+| Directions line | `campus.directions` in `src/lib/site.ts` |
 | Address, phone, Facebook | `church` in `src/lib/site.ts` |
 | Pastor | `pastor` in `src/lib/site.ts` |
 | Navigation (Who / What / Where tabs) | `nav` in `src/lib/site.ts` |

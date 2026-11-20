@@ -232,7 +232,7 @@ export default function Home() {
           <div data-reveal>
             <h2 className="display text-3xl">Come out on Sunday</h2>
             <p className="mt-4 text-paper/80">
-              {campus.directions}. Gravel the last stretch, plenty of parking, no dress code. You don’t need to have
+              {campus.directions}. Plenty of parking, no dress code. You don’t need to have
               everything figured out.
             </p>
             <Link href="/visit" className="btn btn-gold mt-6">
@@ -242,7 +242,7 @@ export default function Home() {
           <div data-reveal>
             <h2 className="display text-3xl">Giving</h2>
             <p className="mt-4 text-paper/80">
-              Christian Hills runs on gifts. Give on Sunday in the Lodge or by mail, and every gift is tax deductible.
+              Nobody here takes a salary. Every gift goes to running the Lodge, the chapel and the grounds, and every gift is tax deductible.
             </p>
             <Link href="/give" className="btn btn-outline mt-6 text-paper">
               How to give

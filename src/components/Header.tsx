@@ -34,12 +34,12 @@ export default function Header() {
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-white/10 bg-ink text-paper">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 2xl:max-w-[90rem]">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 2xl:max-w-[94rem]">
           <Link href="/" aria-label="Christian Hills Church & Camp, home" className="text-gold">
             <Logo stacked={false} className="text-paper [&_svg]:text-gold" />
           </Link>
 
-          <nav className="hidden items-center gap-4 xl:flex 2xl:gap-6" aria-label="Main">
+          <nav className="hidden items-center gap-4 xl:flex" aria-label="Main">
             {nav.map((n) => (
               <Link
                 key={n.href}

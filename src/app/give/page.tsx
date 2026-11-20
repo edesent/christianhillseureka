@@ -5,7 +5,7 @@ import { church, giving } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Give",
   description:
-    "Christian Hills runs on gifts. Give in the Lodge on Sunday or mail a gift to 1264 M50 Road, Eureka, Kansas. The ministry is a 501(c)(3) and gifts are tax deductible.",
+    "Nobody at Christian Hills takes a salary; every gift goes to running the facilities. Give in the Lodge on Sunday or mail a gift to 1264 M50 Road, Eureka, Kansas. The ministry is a 501(c)(3) and gifts are tax deductible.",
 };
 
 export default function Give() {
@@ -19,6 +19,9 @@ export default function Give() {
           </h1>
           <p className="mt-6 max-w-2xl text-lg text-paper/80">
             Camps, retreats, counseling, the Sunday gathering — all of it is carried by people who decide to carry it.
+          </p>
+          <p className="rule-gold mt-8 max-w-2xl border-gold pt-6 display-md text-2xl leading-snug">
+            Nobody here takes a salary. All giving goes to the operation of the facilities here.
           </p>
         </div>
       </section>
