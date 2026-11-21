@@ -52,13 +52,24 @@ export default function Give() {
             <div className="sm:col-span-2 rule-gold border-gold pt-6">
               <h2 className="display text-2xl">Online</h2>
               <p className="mt-4 max-w-2xl text-muted">
-                Use Christian Hills&apos; secure Tithe.ly form to make your gift online.
+                Use Christian Hills&apos; secure Tithe.ly form below to make your gift online.
               </p>
-              <TithelyGiveButton
-                formId={giving.formId}
-                fallbackUrl={giving.url}
-                label={giving.label}
-              />
+              <div className="mt-6 overflow-hidden rounded-lg border border-ink/15">
+                <iframe
+                  src={giving.url}
+                  title="Christian Hills Camp online giving form"
+                  width="100%"
+                  height={800}
+                  className="block w-full"
+                />
+              </div>
+              <p className="mt-4 text-sm text-muted">
+                If the form above doesn&apos;t load, use the{" "}
+                <a className="underline underline-offset-4" href={giving.url} target="_blank" rel="noreferrer">
+                  secure Tithe.ly form
+                </a>{" "}
+                directly.
+              </p>
             </div>
           ) : (
             <div className="sm:col-span-2 bg-paper2 p-7">
