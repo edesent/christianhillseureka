@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Phone from "@/components/Phone";
-import TithelyGiveButton from "@/components/TithelyGiveButton";
 import { church, giving } from "@/lib/site";
 
 export const metadata: Metadata = {
