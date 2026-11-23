@@ -46,7 +46,7 @@ export default function Home() {
               <Link href="/visit" className="btn btn-gold">
                 Plan your visit
               </Link>
-              <Link href="/about" className="btn btn-outline bg-ink/30 text-paper">
+              <Link href="/family" className="btn btn-outline bg-ink/30 text-paper">
                 Read our story
               </Link>
             </div>

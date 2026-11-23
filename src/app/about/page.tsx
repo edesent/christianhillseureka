@@ -4,179 +4,161 @@ import { SunriseMark } from "@/components/Logo";
 import { church, nonprofit, pastor } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Who we are",
+  title: "About us",
   description:
-    "Pastor Jerry and Raylene Burns: married in 1988, called to ministry in 1991, and the night in 2001 a Spiritual Hospital was born. The story of Christian Hills Church & Camp.",
+    "Christian Hills Church & Camp near Eureka, Kansas: a Spiritual Hospital where imperfect people are welcomed by a perfect Savior and Jesus Christ is the Great Physician.",
 };
 
 /**
- * The story is Jerry and Raylene's own, from Raylene's content document
- * (November 2026), in their first person. Keep it in their words.
+ * Raylene's "About Us" (email, 23 Nov 2026). Keep it in her words. The long
+ * story and the family's stories live on /family ("Meet our family").
+ *
+ * The ministry team lines are ours, from what Raylene has told us; she said
+ * she would write "a short little diddy" for each. Swap hers in when it comes.
+ * Abbey's surname isn't confirmed (the family signs as Burns, Zimmerman and
+ * Glazier), so she is just "Abbey" until Raylene says.
  */
+const team = [
+  {
+    name: pastor.styled,
+    role: "Pastor",
+    text: "Jerry preaches every Sunday in the Lodge. He has been in full-time ministry since 1991.",
+  },
+  {
+    name: "Raylene Burns",
+    role: "Counseling & Family Restoration",
+    text: "Raylene holds a master’s degree in Marriage and Family Counseling and meets with people by appointment.",
+  },
+  {
+    name: "Abbey",
+    role: "Worship leader",
+    text: "Abbey, Jerry and Raylene’s daughter, leads worship on Sundays and teaches a Bible study.",
+  },
+];
+
 export default function About() {
   return (
     <>
       <section className="bg-ink text-paper">
         <div className="mx-auto grid max-w-7xl lg:grid-cols-[1fr_1.05fr]">
           <div className="flex flex-col justify-center px-5 py-14 sm:px-10 sm:py-20">
-            <p className="eyebrow text-gold">Who we are</p>
-            <h1 className="display mt-5 text-4xl sm:text-5xl lg:text-[3.4rem]">The road that shaped our hearts.</h1>
-            <p className="mt-6 max-w-xl text-lg text-paper/80">
-              {pastor.styled} and Raylene Burns. Married in May 1988, called to full-time ministry in 1991, and at
-              Christian Hills Camp since August 2014.
+            <p className="eyebrow text-gold">About us</p>
+            <h1 className="display mt-5 text-4xl sm:text-5xl lg:text-[3.6rem]">{church.tagline}</h1>
+            <p className="mt-6 max-w-xl text-xl text-paper/85">
+              Welcome to Christian Hills Church &amp; Camp, where imperfect people are welcomed by a perfect Savior.
             </p>
           </div>
-          <div className="relative min-h-[24rem] lg:min-h-[34rem]">
+          <div className="relative min-h-[22rem] lg:min-h-[32rem]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/photos/jerry-raylene-2024.jpg"
-              alt="Raylene and Jerry Burns side by side in the stands at a ball game, Raylene in a plaid jacket and Jerry in a cap that says Jesus, both smiling"
-              className="h-full w-full object-cover object-[center_25%]"
+              src="/photos/camp-from-above.jpg"
+              alt="Christian Hills Camp from the air: the Lodge in the middle of mown lawns, gravel drives looping out to the cabins, the swimming pool, woods all around"
+              className="h-full w-full object-cover"
             />
           </div>
         </div>
       </section>
 
-      <article className="bg-paper">
+      <section className="bg-paper">
+        <div className="mx-auto max-w-3xl space-y-6 px-5 py-16 text-lg sm:py-20">
+          <p>
+            Nestled in the beautiful countryside near Eureka, Kansas, Christian Hills is more than a church, a
+            campground, or a place to gather. It is the home of a ministry built upon a simple but life-changing truth:
+          </p>
+          <p className="display-md border-l-2 border-ember pl-6 text-2xl leading-snug">
+            No one is beyond the reach of God’s grace.
+          </p>
+          <p>
+            Our story began long before we arrived at Christian Hills. Through years of church planting, ministry,
+            unexpected detours, painful disappointments, and extraordinary provisions, God was preparing our hearts for a
+            calling that would eventually become the foundation of everything we do.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-pine text-paper">
         <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
-          <div className="space-y-6 text-lg">
-            <p className="display-md text-2xl leading-snug">
-              Our journey began long before Christian Hills became our home.
+          <SunriseMark className="h-9 w-20 text-gold" />
+          <h2 className="display mt-6 text-4xl sm:text-5xl">A Spiritual Hospital.</h2>
+          <div className="mt-8 space-y-6 text-lg text-paper/85">
+            <p className="display-md text-2xl leading-snug text-paper">
+              We believe the Church was never intended to be a museum for saints, but a Spiritual Hospital for sinners,
+              where Jesus Christ is the Great Physician.
             </p>
             <p>
-              We met as teammates on a coed softball team and, despite a less-than-promising first impression,
-              eventually fell in love. Raylene’s playful “C’mon, JerBear!” became a nickname that stuck. We married in
-              May 1988, recommitted our lives to Christ, and began serving in music and youth ministry at Temple Baptist
-              Church in El Dorado, Kansas.
+              Here, we recognize that people arrive carrying different stories. Some are celebrating life’s blessings,
+              while others are struggling with broken relationships, addiction, grief, disappointment, loneliness, or
+              the weight of yesterday’s mistakes.
+            </p>
+            <p>
+              We don’t believe people must have their lives together before they can come to Jesus. We believe Jesus is
+              the One who puts broken lives back together.
+            </p>
+            <p>
+              Through Christian Hills Church, Christian Hills Camp, and {nonprofit}, our desire is to provide a place
+              where individuals and families can experience biblical truth, genuine relationships, encouragement,
+              healing, and hope.
+            </p>
+            <p>
+              Our ministry is rooted in the belief that when people experience the restoring grace of Jesus Christ, they
+              can become instruments of that same grace in the lives of others.
             </p>
           </div>
+        </div>
+      </section>
 
-          <figure className="my-12 sm:-mx-16">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/the-proposal.jpg"
-              alt="An old snapshot: Jerry down on one knee in the snow, holding Raylene’s hand, a snow-covered pine and a white mountain behind them"
-              className="w-full object-cover"
-              loading="lazy"
-            />
-            <figcaption className="mt-3 text-sm text-muted">Jerry and Raylene, early on.</figcaption>
-          </figure>
-
-          <div className="space-y-6 text-lg">
-            <p>
-              At a missions conference in 1991, a message challenged us to consider whether our lives gave our Heavenly
-              Father reason to say, “That’s my boy” or “That’s my girl.” We both responded to God’s call to full-time
-              ministry. The following year, we left a secure job, a dream home in progress, and much that was familiar
-              to join a church-planting team in Montana.
-            </p>
-            <p>
-              Those years were not easy. Our move included a devastating trailer accident, lost and damaged belongings,
-              and financial uncertainty. Later, painful experiences of misunderstanding, rejection, and limited ministry
-              opportunities left us questioning our place. We continued serving, but learned firsthand what it felt like
-              to be overlooked and judged by our past. Along the way, God used Scripture, trusted relationships, and
-              books about grace to deepen our understanding of His mercy.
-            </p>
+      <section className="bg-paper2">
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:py-20">
+          <div className="grid gap-12 lg:grid-cols-[1fr_1.3fr] lg:items-start">
+            <div>
+              <p className="eyebrow text-ember">Our ministry team</p>
+              <h2 className="display mt-3 text-3xl sm:text-4xl">We’re a family serving families.</h2>
+              <p className="mt-5 text-lg text-muted">
+                We’re still learning, still growing, and still discovering what God has planned for this beautiful place
+                He has entrusted to us.
+              </p>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/photos/jerry-and-raylene.jpg"
+                alt="Raylene and Jerry Burns cheek to cheek, smiling, in black and white"
+                className="mt-8 w-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <div>
+              <ul className="divide-y divide-ink/15 border-y border-ink/15">
+                {team.map((m) => (
+                  <li key={m.name} className="py-6" data-reveal>
+                    <p className="eyebrow text-ember">{m.role}</p>
+                    <h3 className="display-md mt-2 text-2xl">{m.name}</h3>
+                    <p className="mt-2 text-lg text-muted">{m.text}</p>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8 bg-ink p-7 text-paper">
+                <p className="display-md text-xl">The long version</p>
+                <p className="mt-2 text-paper/80">
+                  How we got here, the night a Spiritual Hospital was born, and the stories of our family.
+                </p>
+                <Link href="/family" className="btn btn-gold mt-5">
+                  Meet our family
+                </Link>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <h2 id="hospital" className="display mt-16 scroll-mt-24 text-3xl sm:text-4xl">
-            The night a Spiritual Hospital was born
-          </h2>
-          <div className="mt-6 space-y-6 text-lg">
-            <p>
-              After additional years serving in Montana, we returned to Kansas in 2001, weary and temporarily living
-              with Jerry’s parents. Much of what we owned had remained packed in storage. One night, Raylene awoke to
-              the bed shaking. Jerry was sitting up, weeping, with an open Bible in his lap. Through tears he read 1
-              Timothy 1:15–16, the apostle Paul’s testimony that Christ came to save sinners and had shown him mercy so
-              others could believe. That night gave words to a conviction growing in our hearts: we needed a Spiritual
-              Hospital.
-            </p>
-            <p className="display-md border-l-2 border-ember pl-6 text-xl leading-snug">
-              Not a church for people pretending to have everything together, but a place where hurting people could be
-              received with compassion, hear the truth of God’s Word, and discover the healing grace of Jesus.
-            </p>
-            <p>
-              A place where the Great Physician heals the hurting—and those who have experienced His healing can become
-              healers themselves. Romans 3:22, the promise of righteousness through faith in Jesus Christ for all who
-              believe, became another foundational Scripture in Jerry’s preaching.
-            </p>
-          </div>
-
-          <h2 className="display mt-16 text-3xl sm:text-4xl">From vision to ministry</h2>
-          <div className="mt-6 space-y-6 text-lg">
-            <p>
-              From 2001 to 2003 we directed a boys’ group home through Youth Horizons in Wichita. We later served on
-              staff at Eastside Community Church, now Christ Church. Years working with teens and families strengthened
-              our longing to help individuals and relationships heal. When Jerry became Senior Pastor at First Church of
-              God in Augusta, Kansas, we shared that vision with the congregation and the church became Community
-              Crossroads Church.
-            </p>
-            <p>
-              With prayer and the donated help of an attorney and accountant, {nonprofit} was established in June 2006.
-              Raylene completed her master’s degree in Marriage and Family Counseling and became licensed. Counseling
-              expanded, and the church helped people in need without turning them away solely because of inability to
-              pay. A Freedom from Addiction Rally drew more than 200 attendees.
-            </p>
-          </div>
-
-          <figure className="my-12 grid gap-4 sm:-mx-16 sm:grid-cols-[1.1fr_1fr]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/jerry-raylene-ministering.jpg"
-              alt="Raylene speaking at a wooden pulpit with a microphone while Jerry, in a white western shirt, stands beside her listening; a sign behind them reads Loved you yesterday, love you still"
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/jerry-raylene-by-the-water.jpg"
-              alt="Jerry and Raylene hugging, windblown, with open water and mountains behind them"
-              className="h-full w-full object-cover"
-              loading="lazy"
-            />
-          </figure>
-
-          <h2 className="display mt-16 text-3xl sm:text-4xl">A restored marriage and an unexpected gift</h2>
-          <div className="mt-6 space-y-6 text-lg">
-            <p>
-              Among the couples who sought help was a husband and wife whose nearly 25-year marriage was on the brink of
-              divorce. They worked through their struggles, remained together, and became part of our church family.
-              Later, while searching for a retreat location, Jerry discovered an 83-acre campground near Eureka. We
-              visited Christian Hills Camp, only to learn it was for sale rather than available to book—and purchasing
-              it was far beyond our means.
-            </p>
-            <p>
-              Within days, that same couple approached us. They believed the campground would be a wonderful home for
-              the ministry and gave a check to purchase it. We were astonished and grateful for what we saw as God’s
-              provision. In August 2014, we moved to Christian Hills Camp, where {nonprofit} had a place to call home.
-            </p>
-          </div>
-
-          <figure className="my-12 sm:-mx-16">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/photos/camp-from-above.jpg"
-              alt="Christian Hills Camp from the air: the Lodge in the middle of mown lawns, gravel drives looping out to the cabins, the swimming pool and a sand volleyball court, woods all around"
-              className="w-full object-cover"
-              loading="lazy"
-            />
-          </figure>
-
-          <h2 className="display mt-16 text-3xl sm:text-4xl">The story continues</h2>
-          <div className="mt-6 space-y-6 text-lg">
-            <p>
-              Since then, these grounds have welcomed camps, family gatherings, weddings, pastors’ retreats, marriage
-              classes, Bible studies, Sunday worship, and counseling by appointment. We continue to pray for God’s
-              direction and for every person who comes here to find a place to belong, to heal, and to grow in Christ.
-            </p>
-            <p className="display text-3xl">
-              Our story is still being written. <span className="text-ember">{church.tagline}</span>
-            </p>
-          </div>
-
-          <SunriseMark className="mt-12 h-10 w-24 text-gold" />
-          <p className="mt-4 text-sm text-muted">— Jerry &amp; Raylene</p>
-
-          <div className="mt-12 flex flex-wrap gap-3">
+      <section className="bg-paper">
+        <div className="mx-auto max-w-3xl px-5 py-16 text-center sm:py-24">
+          <p className="text-lg text-muted">
+            Whether you’re looking for a church home, a place to reconnect with those you love, or simply somewhere to
+            begin again, we want you to know something:
+          </p>
+          <p className="display mt-6 text-4xl sm:text-5xl">There is room for you here.</p>
+          <p className="mt-6 text-lg">Come as you are. Bring your story. Discover the hope found in Jesus Christ.</p>
+          <p className="display-md mt-6 text-2xl text-ember">Welcome to Christian Hills. Welcome home.</p>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
             <Link href="/visit" className="btn btn-ink">
               Plan your visit
             </Link>
@@ -185,21 +167,7 @@ export default function About() {
             </Link>
           </div>
         </div>
-      </article>
-
-      {/* Full width, edge to edge: Raylene's pond sunset, made HD and widened with ChatGPT. */}
-      <figure className="relative">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/photos/hero-pond.jpg"
-          alt="Sundown over the pond at Christian Hills, two tall pines dark against a pink and orange sky and the Flint Hills stretching away"
-          className="h-[60vh] min-h-[22rem] w-full object-cover object-[center_55%] sm:h-[75vh]"
-          loading="lazy"
-        />
-        <figcaption className="on-photo absolute bottom-4 left-5 text-sm text-paper/90 sm:left-10">
-          Sundown over the pond at Christian Hills.
-        </figcaption>
-      </figure>
+      </section>
     </>
   );
 }

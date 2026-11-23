@@ -74,7 +74,7 @@ export default function Beliefs() {
           <p className="mt-8 text-lg text-muted">
             One night in 2001 Pastor Jerry sat up in bed weeping over these two verses. They gave words to what he and
             Raylene had been carrying for years: the church needed to be a Spiritual Hospital.{" "}
-            <Link href="/about#hospital" className="underline decoration-gold underline-offset-4">
+            <Link href="/family#hospital" className="underline decoration-gold underline-offset-4">
               Read that story
             </Link>
             .

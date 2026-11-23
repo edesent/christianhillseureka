@@ -117,7 +117,8 @@ export const events: SpecialEvent[] = [
     // The church told us "Thanksgiving meal" is coming up but not the date.
     // Set `start`, `endsOn` and `when` properly once they say.
     start: "2026-11-22",
-    endsOn: "2026-11-29",
+    // Their Thanksgiving service was Sunday 22 Nov (Raylene, 23 Nov), so it is over.
+    endsOn: "2026-11-22",
     when: "Date to be announced — call the church",
     summary: "Everybody eats. Bring a dish if you can, come anyway if you can’t.",
     href: "/thanksgiving",
@@ -139,9 +140,20 @@ export const giving = {
 /**
  * Raylene asked for Who / What / Where tabs. `label` shows in the phone menu and
  * footer; `short` in the desktop bar (keep it short or the bar wraps).
+ * `children` open in a small dropdown on desktop and are listed under the
+ * parent in the phone menu and footer.
  */
-export const nav: { href: string; label: string; short: string }[] = [
-  { href: "/about", label: "Who we are", short: "Who we are" },
+export type NavItem = { href: string; label: string; short: string; children?: { href: string; label: string }[] };
+export const nav: NavItem[] = [
+  {
+    href: "/about",
+    label: "Who we are",
+    short: "Who we are",
+    children: [
+      { href: "/about", label: "About us" },
+      { href: "/family", label: "Meet our family" },
+    ],
+  },
   { href: "/beliefs", label: "What we believe", short: "What we believe" },
   { href: "/visit", label: "Where to find us", short: "Where to find us" },
   { href: "/ministries", label: "Ministries & classes", short: "Ministries" },

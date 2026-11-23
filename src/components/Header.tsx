@@ -39,16 +39,42 @@ export default function Header() {
             <Logo stacked={false} className="text-paper [&_svg]:text-gold" />
           </Link>
 
-          <nav className="hidden items-center gap-4 xl:flex" aria-label="Main">
-            {nav.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                className={`eyebrow whitespace-nowrap transition-colors hover:text-gold ${path.startsWith(n.href) ? "text-gold" : "text-paper/90"}`}
-              >
-                {n.short}
-              </Link>
-            ))}
+          <nav className="hidden items-center gap-3.5 xl:flex 2xl:gap-4" aria-label="Main">
+            {nav.map((n) => {
+              const here = [n.href, ...(n.children ?? []).map((c) => c.href)].some((h) => path.startsWith(h));
+              const cls = `eyebrow whitespace-nowrap transition-colors hover:text-gold ${here ? "text-gold" : "text-paper/90"}`;
+              if (!n.children) {
+                return (
+                  <Link key={n.href} href={n.href} className={cls}>
+                    {n.short}
+                  </Link>
+                );
+              }
+              return (
+                <div key={n.href} className="group relative">
+                  <Link href={n.href} className={`${cls} flex items-center gap-1`} aria-haspopup="true">
+                    {n.short}
+                    <span aria-hidden className="text-[0.6rem] transition-transform group-hover:rotate-180">
+                      ▾
+                    </span>
+                  </Link>
+                  <div className="invisible absolute -left-4 top-full z-50 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                    <ul className="min-w-52 border-t-2 border-gold bg-ink py-2 shadow-2xl shadow-black/40">
+                      {n.children.map((c) => (
+                        <li key={c.href}>
+                          <Link
+                            href={c.href}
+                            className={`block whitespace-nowrap px-4 py-2.5 text-sm hover:bg-white/5 hover:text-gold ${path === c.href ? "text-gold" : "text-paper/90"}`}
+                          >
+                            {c.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              );
+            })}
             <PrayerButton className="btn btn-outline whitespace-nowrap !py-2 !px-3.5 text-sm text-paper">Prayer request</PrayerButton>
             {/* No room for the number beside 9 links until 2xl; it is in the footer and on every page. */}
             <Phone className="btn btn-gold hidden whitespace-nowrap !py-2 !px-3.5 text-sm 2xl:inline-flex" fallback="Call us" />
@@ -74,12 +100,26 @@ export default function Header() {
               Close
             </button>
           </div>
-          <nav className="flex flex-1 flex-col justify-center gap-1 px-7 py-8" aria-label="Main">
-            {nav.map((n) => (
-              <Link key={n.href} href={n.href} className="display-md border-b border-white/10 py-3 text-2xl sm:text-3xl">
-                {n.label}
-              </Link>
-            ))}
+          <nav
+            className="flex flex-1 flex-col gap-1 px-7 py-8 [&>*:first-child]:mt-auto [&>*:last-child]:mb-auto"
+            aria-label="Main"
+          >
+            {nav.map((n) =>
+              n.children ? (
+                <div key={n.href} className="border-b border-white/10 py-3">
+                  <p className="eyebrow text-gold">{n.label}</p>
+                  {n.children.map((c) => (
+                    <Link key={c.href} href={c.href} className="display-md mt-2 block pl-4 text-2xl sm:text-3xl">
+                      {c.label}
+                    </Link>
+                  ))}
+                </div>
+              ) : (
+                <Link key={n.href} href={n.href} className="display-md border-b border-white/10 py-3 text-2xl sm:text-3xl">
+                  {n.label}
+                </Link>
+              ),
+            )}
             <PrayerButton className="btn btn-outline mt-8 justify-center text-paper">Prayer request</PrayerButton>
             <Phone className="btn btn-gold mt-3 justify-center" fallback="Call us" />
           </nav>

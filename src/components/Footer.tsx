@@ -42,7 +42,7 @@ export default function Footer() {
         <div>
           <h2 className="eyebrow text-gold">Pages</h2>
           <ul className="mt-3 space-y-1.5">
-            {nav.map((n) => (
+            {nav.flatMap((n) => n.children ?? [n]).map((n) => (
               <li key={n.href}>
                 <Link href={n.href} className="text-paper/85 hover:text-gold">
                   {n.label}
