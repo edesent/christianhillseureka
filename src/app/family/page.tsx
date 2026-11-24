@@ -12,9 +12,9 @@ export const metadata: Metadata = {
 /**
  * Raylene's "Meet the Family" (email, 23 Nov 2026) on top, then Jerry and
  * Raylene's story from her content document (November 2026), in their first
- * person. Keep both in their words. Abbey's and Jerrica's stories and the
- * extended-family photos are coming from Raylene; add each as its own section
- * after "The story continues", same pattern as the sections above.
+ * person. Keep both in their words. Abbey's and Jerrica's sections below use
+ * the bios and photos Raylene sent for each of them (email, 23-24 Nov 2026),
+ * written from Jerry and Raylene's point of view, same as the rest of the page.
  */
 const intro = [
   "For our family, the journey to Christian Hills has been anything but ordinary!",
@@ -244,6 +244,174 @@ export default function Family() {
               About us
             </Link>
           </div>
+        </div>
+      </article>
+
+      <article className="bg-paper">
+        <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
+          <p className="eyebrow text-ember">Jerrica &amp; James</p>
+          <h2 className="display mt-3 text-3xl sm:text-4xl">A love of music, carried home to Christian Hills</h2>
+          <p className="mt-3 text-muted">
+            Jerrica and James Glazier, with their daughter Vana, in rural Augusta, Kansas.
+          </p>
+
+          <div className="mt-8 space-y-6 text-lg">
+            <p>
+              Jerrica sang before she could really talk. By four years old she was already climbing up to a church
+              microphone in a dress with more ruffles than she was tall, and she never really climbed back down—there
+              was softball in between (she slid into more than one base as a senior and stayed in the game), and a
+              season working as a corporate trainer for Royal Caribbean that took her a long way from Kansas, but music
+              and ministry kept finding her.
+            </p>
+          </div>
+
+          <figure className="my-12 sm:-mx-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/jerrica-singing-age-4.jpg"
+              alt="A little girl of about four, in a frilly white-and-navy dress with a bow in her hair, singing into a microphone on a church stage while the congregation looks on"
+              className="w-full object-cover"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-sm text-muted">Jerrica, singing at four years old.</figcaption>
+          </figure>
+
+          <div className="space-y-6 text-lg">
+            <p>
+              That’s where she met James—and from the first selfie they took together, it was clear something had
+              clicked. They married, and not long after stood together in the pond here at Christian Hills to be
+              baptized, Jerry doing the honors just as he had for so many others who’d found their way to this water.
+            </p>
+          </div>
+
+          <figure className="my-12 grid gap-4 sm:-mx-16 sm:grid-cols-[1.1fr_1fr]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/jerrica-james-wedding.jpg"
+              alt="Jerrica and James on their wedding day, silhouetted against a wide evening sky by a pond lined with pines, her in a lace gown with a long train, holding a bouquet"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/jerrica-baptism.jpg"
+              alt="Jerry, in a black pinstriped shirt, baptizing a woman in a pond lined with tall grass, her arms held by him as a young man waits his turn nearby"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </figure>
+
+          <div className="space-y-6 text-lg">
+            <p className="display-md border-l-2 border-ember pl-6 text-xl leading-snug">
+              We’ve watched her go from singing into a microphone as a little girl to leading worship as a grown woman,
+              and it’s the same voice, given back to the One who gave it to her.
+            </p>
+            <p>
+              Today Jerrica and James make their home in rural Augusta with their daughter, Vana, not far from
+              Jerrica’s brother and his family. Their shared love of music and their commitment to family and faith
+              continue to bless our lives and the ministry here at Christian Hills.
+            </p>
+          </div>
+
+          <figure className="my-12 sm:-mx-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/jerrica-james-vana.jpg"
+              alt="Jerrica and James with their young daughter between them, a flower wall backdrop behind them, all three smiling"
+              className="w-full object-cover"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-sm text-muted">Jerrica, James, and Vana.</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article className="bg-paper2">
+        <div className="mx-auto max-w-3xl px-5 py-16 sm:py-20">
+          <p className="eyebrow text-ember">Abbey &amp; Jason</p>
+          <h2 className="display mt-3 text-3xl sm:text-4xl">Our youngest, still just a stone’s throw away</h2>
+          <p className="mt-3 text-muted">
+            Abigael (Abbey) and Jason Zimmerman, raising and homeschooling four right here at Christian Hills.
+          </p>
+
+          <div className="mt-8 space-y-6 text-lg">
+            <p>
+              Our youngest daughter has always made things—first with crayons and church-basement craft tables, now
+              with a paintbrush: murals, hand-lettered signs, window paintings, even personalized athletic balls for
+              teammates and friends. She signs her work “all glory to God,” and means it.
+            </p>
+          </div>
+
+          <figure className="my-12 sm:-mx-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/abbey-age-8.jpg"
+              alt="An older black-and-white snapshot of a woman and a young girl, around eight years old, smiling close together for the camera"
+              className="w-full object-cover"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-sm text-muted">Abbey, age eight.</figcaption>
+          </figure>
+
+          <div className="space-y-6 text-lg">
+            <p>
+              Jason Zimmerman is the same kind of maker—handy enough to build a reclaimed-wood flag from scratch, and
+              not shy about flexing for the photo afterward. They got engaged perched on the ledge of an old barn
+              window, married in October 2013, and before long made their home just a stone’s throw from us here at
+              Christian Hills.
+            </p>
+          </div>
+
+          <figure className="my-12 grid gap-4 sm:-mx-16 sm:grid-cols-[1.1fr_1fr]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/jason-zimmerman-flag.jpg"
+              alt="Jason Zimmerman flexing his bicep in a kitchen, proudly holding up a handmade reclaimed-wood American flag with a United States Coast Guard emblem burned into it"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/abbey-jason-engagement.jpg"
+              alt="Abbey and Jason sitting together in the open window of an old barn, arms linked, both smiling"
+              className="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </figure>
+
+          <div className="space-y-6 text-lg">
+            <p className="display-md border-l-2 border-ember pl-6 text-xl leading-snug">
+              Watching her lead worship now, guitar in her lap, we see the same little girl who once sang along from
+              the pew—just grown into it.
+            </p>
+            <p>
+              Abbey and Jason are raising and homeschooling their four children—Wren, Huck, Jedidiah, and
+              Miah—while actively serving in the ministry and the community here. She still leads worship when she’s
+              asked, and the camp is a better, more colorful place for having her paintbrush in it.
+            </p>
+          </div>
+
+          <figure className="my-12 sm:-mx-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/abbey-leading-worship.jpg"
+              alt="Abbey seated with an acoustic guitar, singing into a microphone in front of a music stand, a Christmas wreath and lit tree beside her"
+              className="w-full object-cover"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-sm text-muted">Abbey, leading worship.</figcaption>
+          </figure>
+
+          <figure className="my-12 sm:-mx-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/zimmerman-family-of-six.jpg"
+              alt="Jason and Abbey Zimmerman with their four children in a park full of fall leaves, Jason holding the youngest, the other three gathered close in front of them"
+              className="w-full object-cover"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-sm text-muted">The Zimmermans—Jason, Abbey, and their four.</figcaption>
+          </figure>
         </div>
       </article>
 
