@@ -37,6 +37,35 @@ const intro3 = [
   "Because beneath the stories, the photographs, and the family memories is one invitation we’ve always wanted to extend:",
 ];
 
+type StoryPhoto = {
+  src: string;
+  alt: string;
+  caption: string;
+  fit?: "cover" | "contain";
+  wide?: boolean;
+};
+
+function StoryGallery({ photos, label }: { photos: StoryPhoto[]; label: string }) {
+  return (
+    <div aria-label={label} className="my-12 grid grid-cols-2 gap-3 sm:-mx-16 sm:grid-cols-3 sm:gap-4">
+      {photos.map((photo) => (
+        <figure key={photo.src} className={photo.wide ? "col-span-2 sm:col-span-3" : ""}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            className={`${photo.wide ? "aspect-[16/7]" : "aspect-[4/5]"} w-full ${
+              photo.fit === "contain" ? "bg-paper2 object-contain p-1" : "object-cover"
+            }`}
+          />
+          <figcaption className="mt-2 text-sm leading-snug text-muted">{photo.caption}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 export default function Family() {
   return (
     <>
@@ -88,6 +117,33 @@ export default function Family() {
             <br />
             <span className="text-ink">The Burns, Zimmerman, &amp; Glazier Families</span>
           </p>
+
+          <StoryGallery
+            label="The Burns, Zimmerman, and Glazier families together"
+            photos={[
+              {
+                src: "/photos/christian-hills-family-group.jpg",
+                alt: "The extended Christian Hills family gathered outdoors for a large group picture",
+                caption: "The Christian Hills family together.",
+                wide: true,
+              },
+              {
+                src: "/photos/burns-zimmerman-family-gathering.jpg",
+                alt: "Jerry and Raylene surrounded by Abbey, Jason, and grandchildren during a family gathering at Christian Hills",
+                caption: "Three generations together at Christian Hills.",
+              },
+              {
+                src: "/photos/jerry-raylene-cabin-porch.jpg",
+                alt: "Jerry and Raylene standing together on a sunny cabin porch at Christian Hills",
+                caption: "Jerry and Raylene by one of the cabins.",
+              },
+              {
+                src: "/photos/jerry-raylene-cabin.jpg",
+                alt: "Jerry and Raylene embracing inside a rustic cabin at Christian Hills",
+                caption: "Jerry and Raylene at home on the grounds.",
+              },
+            ]}
+          />
         </div>
       </section>
 
@@ -233,6 +289,17 @@ export default function Family() {
             </p>
           </div>
 
+          <figure className="my-12 sm:-mx-16">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/photos/family-pond-sunset.jpg"
+              alt="The sun dropping over the Flint Hills beyond the pond at Christian Hills"
+              className="aspect-[4/3] w-full object-cover sm:aspect-[16/9]"
+              loading="lazy"
+            />
+            <figcaption className="mt-3 text-sm text-muted">Another evening at home on the grounds.</figcaption>
+          </figure>
+
           <SunriseMark className="mt-12 h-10 w-24 text-gold" />
           <p className="mt-4 text-sm text-muted">— Jerry &amp; Raylene</p>
 
@@ -264,6 +331,33 @@ export default function Family() {
               and ministry kept finding her.
             </p>
           </div>
+
+          <StoryGallery
+            label="Jerrica growing up"
+            photos={[
+              {
+                src: "/photos/jerrica-baby.jpg",
+                alt: "Jerrica as a smiling baby in a red dress",
+                caption: "Jerrica as a baby.",
+              },
+              {
+                src: "/photos/jerrica-football.jpg",
+                alt: "Jerrica as a girl in a football uniform, kneeling beside a football",
+                caption: "A young athlete in uniform.",
+              },
+              {
+                src: "/photos/jerrica-softball.jpg",
+                alt: "Jerrica fielding a ground ball during a youth softball game",
+                caption: "Jerrica on the softball field.",
+              },
+              {
+                src: "/photos/jerrica-softball-newspaper.jpg",
+                alt: "A newspaper clipping showing Jerrica sliding safely into base during her senior softball season",
+                caption: "Safe at the base during her senior season.",
+                fit: "contain",
+              },
+            ]}
+          />
 
           <figure className="my-12 sm:-mx-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -301,6 +395,37 @@ export default function Family() {
             />
           </figure>
 
+          <StoryGallery
+            label="Jerrica and James in marriage, music, and ministry"
+            photos={[
+              {
+                src: "/photos/jerrica-baptism-celebration.jpg",
+                alt: "Jerrica standing in the pond after her baptism with both arms raised while Pastor Jerry smiles beside her",
+                caption: "Celebrating Jerrica’s baptism.",
+              },
+              {
+                src: "/photos/jerrica-james-prairie.jpg",
+                alt: "Jerrica and James standing together beside a fence on the Kansas prairie",
+                caption: "Jerrica and James on the prairie.",
+              },
+              {
+                src: "/photos/jerrica-james-selfie.jpg",
+                alt: "A black-and-white close-up selfie of Jerrica and James smiling together",
+                caption: "Jerrica and James.",
+              },
+              {
+                src: "/photos/james-music-at-sunset.jpg",
+                alt: "James singing and playing guitar outdoors as the sun sets",
+                caption: "James making music at sunset.",
+              },
+              {
+                src: "/photos/jerrica-james-leading-worship.jpg",
+                alt: "Jerrica singing while James plays acoustic guitar beside her",
+                caption: "Jerrica and James leading worship together.",
+              },
+            ]}
+          />
+
           <div className="space-y-6 text-lg">
             <p className="display-md border-l-2 border-ember pl-6 text-xl leading-snug">
               We’ve watched her go from singing into a microphone as a little girl to leading worship as a grown woman,
@@ -312,6 +437,22 @@ export default function Family() {
               continue to bless our lives and the ministry here at Christian Hills.
             </p>
           </div>
+
+          <StoryGallery
+            label="Jerrica, James, and Vana"
+            photos={[
+              {
+                src: "/photos/jerrica-portrait.jpg",
+                alt: "A close portrait of Jerrica wearing glasses and a patterned scarf",
+                caption: "Jerrica.",
+              },
+              {
+                src: "/photos/jerrica-james-vana-at-church.jpg",
+                alt: "Jerrica and James holding young Vana inside Christian Hills Church",
+                caption: "Jerrica, James, and Vana at Christian Hills.",
+              },
+            ]}
+          />
 
           <figure className="my-12 sm:-mx-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -341,6 +482,38 @@ export default function Family() {
               teammates and friends. She signs her work “all glory to God,” and means it.
             </p>
           </div>
+
+          <StoryGallery
+            label="Abbey growing up and creating"
+            photos={[
+              {
+                src: "/photos/abbey-toddler.jpg",
+                alt: "Abbey as a toddler in a pink dress, smiling for the camera",
+                caption: "Abbey as a little girl.",
+              },
+              {
+                src: "/photos/abbey-arcade-basketball.jpg",
+                alt: "Abbey holding a basketball beside an arcade basketball game",
+                caption: "Abbey at an arcade basketball game.",
+              },
+              {
+                src: "/photos/abbey-guitar-shop.jpg",
+                alt: "Abbey playing an acoustic guitar in a music shop lined with guitars",
+                caption: "Abbey surrounded by guitars.",
+              },
+              {
+                src: "/photos/abbey-color-of-worship.jpg",
+                alt: "A profile of Abbey's Color of Worship artwork, including window painting, sign painting, banners, and personalized athletic balls",
+                caption: "Abbey’s Color of Worship artwork and creative gifts.",
+                fit: "contain",
+              },
+              {
+                src: "/photos/abbey-graduation.jpg",
+                alt: "Abbey smiling in her blue graduation cap and gown",
+                caption: "Abbey at graduation.",
+              },
+            ]}
+          />
 
           <figure className="my-12 sm:-mx-16">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -378,6 +551,32 @@ export default function Family() {
               loading="lazy"
             />
           </figure>
+
+          <StoryGallery
+            label="Abbey and Jason through the years"
+            photos={[
+              {
+                src: "/photos/abbey-softball.jpg",
+                alt: "Abbey at bat during a softball game",
+                caption: "Abbey at bat.",
+              },
+              {
+                src: "/photos/abbey-volleyball.jpg",
+                alt: "Abbey serving the ball during a volleyball match",
+                caption: "Abbey serving on the volleyball court.",
+              },
+              {
+                src: "/photos/abbey-jason-wedding-kiss.jpg",
+                alt: "Abbey and Jason kissing on their wedding day beneath golden autumn trees",
+                caption: "Abbey and Jason on their wedding day.",
+              },
+              {
+                src: "/photos/zimmerman-incredibles.jpg",
+                alt: "Abbey, Jason, and their children dressed together as the Incredibles family",
+                caption: "The Zimmermans dressed as the Incredibles.",
+              },
+            ]}
+          />
 
           <div className="space-y-6 text-lg">
             <p className="display-md border-l-2 border-ember pl-6 text-xl leading-snug">
