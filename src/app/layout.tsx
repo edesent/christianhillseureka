@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { EditGate } from "@/edit/EditGate";
 import PrayerPopup from "@/components/PrayerPopup";
 import Reveal from "@/components/Reveal";
 import { church, isDemo, siteUrl } from "@/lib/site";
@@ -86,6 +87,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <PrayerPopup />
         <Reveal />
+        <EditGate />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </body>
     </html>

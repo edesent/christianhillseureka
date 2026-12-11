@@ -46,14 +46,14 @@ export default function Header() {
               if (!n.children) {
                 return (
                   <Link key={n.href} href={n.href} className={cls}>
-                    {n.short}
+                    {n.short ?? n.label}
                   </Link>
                 );
               }
               return (
                 <div key={n.href} className="group relative">
                   <Link href={n.href} className={`${cls} flex items-center gap-1`} aria-haspopup="true">
-                    {n.short}
+                    {n.short ?? n.label}
                     <span aria-hidden className="text-[0.6rem] transition-transform group-hover:rotate-180">
                       ▾
                     </span>

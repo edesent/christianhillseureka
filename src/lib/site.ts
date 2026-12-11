@@ -139,29 +139,28 @@ export const giving = {
 
 /**
  * Raylene asked for Who / What / Where tabs. `label` shows in the phone menu and
- * footer; `short` in the desktop bar (keep it short or the bar wraps).
+ * footer; `short`, when set, in the desktop bar (keep it short or the bar wraps).
  * `children` open in a small dropdown on desktop and are listed under the
  * parent in the phone menu and footer.
  */
-export type NavItem = { href: string; label: string; short: string; children?: { href: string; label: string }[] };
+export type NavItem = { href: string; label: string; short?: string; children?: { href: string; label: string }[] };
 export const nav: NavItem[] = [
   {
     href: "/about",
     label: "Who we are",
-    short: "Who we are",
     children: [
       { href: "/about", label: "About us" },
       { href: "/family", label: "Meet our family" },
     ],
   },
-  { href: "/beliefs", label: "What we believe", short: "What we believe" },
-  { href: "/visit", label: "Where to find us", short: "Where to find us" },
+  { href: "/beliefs", label: "What we believe" },
+  { href: "/visit", label: "Where to find us" },
   { href: "/ministries", label: "Ministries & classes", short: "Ministries" },
-  { href: "/counseling", label: "Counseling", short: "Counseling" },
-  { href: "/gallery", label: "Gallery", short: "Gallery" },
-  { href: "/sermons", label: "Sermons", short: "Sermons" },
-  { href: "/forms", label: "Forms", short: "Forms" },
-  { href: "/give", label: "Give", short: "Give" },
+  { href: "/counseling", label: "Counseling" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/sermons", label: "Sermons" },
+  { href: "/forms", label: "Forms" },
+  { href: "/give", label: "Give" },
 ];
 
 /**
